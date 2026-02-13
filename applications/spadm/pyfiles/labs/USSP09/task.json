@@ -1,0 +1,26 @@
+{
+  "id_date": "Fri May 13 22:20:47 2022",
+  "protocol": "ITU",
+  "ndb_version": "",
+  "ndb_efix": "",
+  "type": "weekly",
+  "labname": "USSP09",
+  "rmdb": [],
+  "db": [
+    "ACMDB",
+    "AECIDB",
+    "AIRTDB",
+    "CTRTDB",
+    "GPRSSIM",
+    "SIMDB"
+  ],
+  "platform": "",
+  "release": "SP22.3",
+  "rmspa": [
+    "GATEWAY"
+  ],
+  "spa": [],
+  "plat_reinstall_flag": "0",
+  "mcas_efix": "http://inu.ih.lucent.com/~pcefix/6.1.1_efix/"
+}
+

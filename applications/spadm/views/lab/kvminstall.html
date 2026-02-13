@@ -1,0 +1,160 @@
+{{
+    left_sidebar_enabled=True
+    right_sidebar_enabled=False
+}}
+
+{{extend 'layout.html'}}
+
+{{include 'labsupporttype.html'}} 
+
+<div class="col-md-8 text-center">
+<h4 class="text-info">OCS Lab Reinstallation</h4>
+<h4 class="text-info">Lab reinstallation function is <span style="color:red; font-weight: bold;">no longer supported</span>, please release current lab then submit a new lab request.</h4>
+</div>
+<br>
+<br>
+<br>
+<form role="form" enctype="multipart/form-dat" action="{{=URL('lab', 'kvminstall_action')}}" method="post">
+    <input type="hidden" name="subtype" value="KVM Reinstall" />   
+    <div class="row">
+        <div class="col-md-1 col-xs-1"></div>
+        <div class="col-md-10">
+            <table>
+                <tr>
+                    <td><h5>Labs:&nbsp&nbsp</h5></td>
+                    <td><select name='labs' multiple="multiple" id='labs' style="width:150px;">
+                            {{for i in lablist:}}
+                                {{if i == "None":}}
+                                    <option value="{{=i}}">{{=i}}</option>
+                                {{else:}}
+                                    <option>{{=i['labname']}}</option>
+                                {{pass}}
+                            {{pass}}
+                    </select></td>
+                </tr>
+                <tr>
+                    <td><h5>Release:&nbsp&nbsp</h5></td>
+                    <td><select class="form-control input-sm" name="relversion" id="relversion" onclick="qaq(this.options.selectedIndex)">
+                            {{for i in release:}}
+                                <option>{{=i}}</option>
+                            {{pass}}
+                    </select></td>
+                </tr>
+                <tr>
+                    <td><h5>DB Type:&nbsp&nbsp</h5></td>
+                    <td width="400"><select class="form-control input-sm" name="dbtype" id="dbtype" onclick="tat(this.options.selectedIndex)">
+                            <option>RTDB</option>
+                            <option>NDB</option>
+                    </select></td>
+                </tr>
+                <tr>
+                    <td><h5>NDB Build Version:&nbsp&nbsp</h5></td>
+                    <td><select class="form-control input-sm"  disabled=True name="ndbversion" id="ndbversion">
+                            {{for i in ndbversion:}}
+                            <option value='{{=ndbs[i]}}'>{{=i}} </option>
+                            {{pass}}
+                    </select></td>
+                </tr>
+                <tr>
+                    <td><h5>Platform Version:&nbsp&nbsp</h5></td>
+                    <td><select class="form-control input-sm" name="ptversion" id="ptversion" onclick="exe(this.options.selectedIndex)">
+                        {{for i in ptversion:}}
+                            <option>{{=i}}</option>
+                        {{pass}}
+                    </select></td>
+                </tr>
+                <tr>
+                    <td><h5>SS7 Type:&nbsp&nbsp</h5></td>
+                    <td><select class="form-control input-sm" name="ss7type" id="ss7type">
+                            <option>ITU</option>
+                            <option>ANSI</option>
+                    </select></td>
+                </tr>
+            </table>
+        </div>
+    </div>   
+    <div class="col-md-8 text-center">
+        <!-- button is disabled, due to lab reinstallation function is no longer supported. -->
+        <button type="submit" disabled style="cursor: not-allowed; color: #999;" class="btn btn-primary" id="subbtn">Submit</button>
+    </div>
+</form>
+
+{{block left_sidebar}}
+{{include 'left_sidemenu.html'}}
+{{end}}
+
+{{block internal_js}}
+<link rel="stylesheet" href="{{=URL('static', 'css/jquery.dataTables.min.css')}}">
+<link rel="stylesheet" href="{{=URL('static', 'css/jquery.multiselect.css')}}">
+<script src="{{=URL('static','js/jquery.dataTables.min.js')}}"></script>
+<script src="{{=URL('static','js/jquery.multiselect.min.js')}}"></script>
+<script src="{{=URL('static','js/jquery.dataTables.min.js')}}"></script>
+<link rel="stylesheet" href="{{=URL('static', 'css/jquery.dataTables.min.css')}}">
+
+<script type="text/javascript">
+$(document).ready(function() {
+   $("#labs").multiselect();
+   var t1 = document.getElementById('labs');
+   var t2 = document.getElementById('subbtn');
+   var t3 = t1.options[0].text;
+   if (t3 == 'None') {
+   t2.disabled = true;
+   alert("You have no labs!");
+     }
+});
+
+function aqa (chk, t1) {
+   $.getJSON("{{=URL('static', 'lab/ndb.json')}}",
+          function(data){
+                var t0 = document.getElementById('ndbversion');
+                var t2 = t1.options[chk].text;
+                var t3 = t2.substring(0,3);
+                var t4 = data[t3];
+                var keys = Array();
+                for (var key in t4) {
+                      keys.push( key );
+                      };
+                keys.sort();
+                keys.reverse();
+                t0.length = keys.length;
+                for (var i = 0; i < keys.length; i++)  {
+                     t0.options[i].text = keys[i];
+                     t0.options[i].value = t4[keys[i]];
+                     }
+                        });
+                                }
+
+function tat (chk) {
+                var qa = document.getElementById('ndbversion');
+                  if (chk == 1) {
+                                qa.disabled=false;
+                                var t1 = document.getElementById('ptversion');
+                                var a1 = t1.selectedIndex;
+                                aqa(a1, t1);
+                                 }else {
+                                qa.disabled=true;
+                                                }
+                                }
+
+function qaq (chk) {
+   $.getJSON("{{=URL('static', 'lab/pt.json')}}",
+          function(data){
+                var t0 = document.getElementById('ptversion');
+                var t1 = document.getElementById('relversion');
+                var t3 = t1.options[chk].text;
+                var t4 = data[t3];
+                t0.length = t4.length;
+                for (var i = 0; i < t4.length; i++)  {
+                     t0.options[i].text = t4[i];
+                     }
+                 
+                aqa(0, t0);
+                        });
+                                }
+
+function exe (chk) {
+                var t1 = document.getElementById('ptversion');
+                aqa(chk, t1);
+                                }
+</script>
+{{end}}

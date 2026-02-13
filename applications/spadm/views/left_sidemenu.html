@@ -1,0 +1,13 @@
+{{if response.left_sidemenu:}}
+    {{left_sidemenu = []}}
+    {{for menu_item in response.left_sidemenu:}}
+        {{menu_item = list(menu_item)}}
+        {{if URL(request.application, request.controller, request.function) not in [menu_item[2]]+menu_item[4]:}}
+            {{menu_item[1] = False}}
+        {{else:}}
+            {{menu_item[1] = True}}
+        {{pass}}
+        {{left_sidemenu.append(menu_item[:4])}}
+    {{pass}}
+    {{=MENU(left_sidemenu, _class='nav nav-pills nav-stacked',li_active='active')}}
+{{pass}}

@@ -1,0 +1,77 @@
+{{
+    left_sidebar_enabled=True
+    right_sidebar_enabled=False
+}}
+
+{{extend 'layout.html'}}
+
+{{include 'labsupporttype.html'}}
+
+<br>
+<br>
+<div class="col-md-8 text-center">
+    <h4 class="text-info">Restart</h4>
+</div>
+<br>
+<br>
+Note:
+<li>before executing restart action, make sure (1) all MCAS nodes are in COMPL or INTERVL state (2) 0-0-1 is the active pilot</li>
+<li>force-restart action will skip pre-checks above and cause the lab broken. Use it at your risk :)</li>
+<br>
+<form role="form" enctype="multipart/form-dat" action="{{=URL('lab', 'kvmrst_action')}}" method="post">
+    <input type="hidden" name="subtype" value="KVM Restart" />
+    <div class="row">
+        <div class="col-md-1 col-xs-1"></div>
+        <div class="col-md-10">
+            <table>
+                <tr>
+                    <td width="20"></td>
+                    <td><h5> LABs:&nbsp &nbsp </h5></td>
+                    <td><select multiple="multiple"  name='labs' id='labs' style="width:150px;">
+                        {{for i in lablist:}}
+                            {{if i == "None":}}
+                                <option value="{{=i}}">{{=i}}</option>
+                            {{else:}}
+                                <option>{{=i['labname']}}</option>
+                            {{pass}}
+                        {{pass}}
+                    </select></td>
+                    <td width="30"></td>
+                    <td><h5>ACTIONs:&nbsp&nbsp</h5><td>
+                    <td width="150"><select class="form-control input-sm" name="oprst" id="oprst">
+                        <option>restart</option>
+                        <option>force-restart</option>
+                        <option>stop</option>
+                    </select></td>
+                </tr>
+            </table>
+        </div>
+    </div>
+    <br>
+    <div class="col-md-8 text-center">
+        <button type="submit" class="btn btn-primary" name="subbtn" id="subbtn">Submit</button>
+    </div>
+</form>
+
+{{block left_sidebar}}
+{{include 'left_sidemenu.html'}}
+{{end}}
+
+{{block internal_js}}
+<link rel="stylesheet" href="{{=URL('static', 'css/jquery.dataTables.min.css')}}">
+<link rel="stylesheet" href="{{=URL('static', 'css/jquery.multiselect.css')}}">
+<script src="{{=URL('static','js/jquery.dataTables.min.js')}}"></script>
+<script src="{{=URL('static','js/jquery.multiselect.min.js')}}"></script>
+
+<script type="text/javascript">
+$(document).ready(function() {
+   $("#labs").multiselect();
+   var t1 = document.getElementById('labs');
+   var t2 = document.getElementById('subbtn');
+   var t3 = t1.options[0].text;
+   if (t3 == 'None') {
+   t2.disabled = true;
+   alert("You have no labs!");
+     } 
+});
+</script>

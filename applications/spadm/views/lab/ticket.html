@@ -1,0 +1,28 @@
+{{
+    left_sidebar_enabled=True
+    right_sidebar_enabled=False
+}}
+
+{{extend 'layout.html'}}
+
+<div class="row">
+<div class="col-md-1 col-xs-1"></div>
+<div class="dropdown">
+    <button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenu" data-toggle="dropdown">
+        Ticket Type
+        <span class="caret"></span>
+    </button>
+    <ul class="dropdown-menu" role="menu" aria-labelledby="dropdownMenu">
+        <li role="presentation"><a role="menuitem" tabindex="-1" href="{{=URL('lab', 'kvmatca')}}">KVM ATCA</a></li>
+        <li role="presentation"><a role="menuitem" tabindex="-1" href="{{=URL('lab', 'kvmesm')}}">KVM eSM</a></li>
+        <li role="presentation"><a role="menuitem" tabindex="-1" href="{{=URL('lab', 'spartdb')}}">SPA & RTDB Installation</a></li>
+        <li role="presentation"><a role="menuitem" tabindex="-1" href="{{=URL('lab', 'atcameta')}}">KVM ATCA Meta</a></li>
+        <li role="presentation"><a role="menuitem" tabindex="-1" href="{{=URL('lab', 'atcaupgrade')}}">KVM ATCA Upgrade</a></li>
+        <li role="presentation"><a role="menuitem" tabindex="-1" href="{{=URL('lab', 'reallab')}}">Real LAB</a></li>
+    </ul>
+</div>
+</div>
+
+{{block left_sidebar}}
+    {{include 'left_sidemenu.html'}}
+{{end}}

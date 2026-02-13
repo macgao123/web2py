@@ -1,0 +1,13 @@
+{
+  "NWTGSM": "ftp://135.251.249.250/dft/SP17.3/build/NWTGSM066/R51/20160912/NWTGSM066.full.tar.gz", 
+  "DROUTER": "ftp://135.251.249.250/dft/SP17.3/build/DROUTER173/Phase3/R51/20171127/DROUTER173.full.tar.gz", 
+  "AethosTest": "ftp://135.251.249.250/dft/SP17.3/build/AethosTest/Phase0DebugOFF/R51/20171114/AethosTest.full.tar.gz", 
+  "DIAMCL": "ftp://135.251.249.250/dft/SP17.3/build/DIAMCL173/Phase0DebugOFF/R51/20170703/DIAMCL173.full.tar.gz", 
+  "EPAY": "ftp://135.251.249.250/dft/SP17.3/build/EPAY173/Phase4DebugOFF/R51/20190129/EPAY173.full.tar.gz", 
+  "ENWTPPS": "ftp://135.251.249.250/dft/SP17.3/build/ENWTPPS173/R51/20161021/ENWTPPS173.full.tar.gz", 
+  "ECTRL": "ftp://135.251.249.250/dft/SP17.3/build/ECTRL173/Phase3DebugOFF/R51/20170815/ECTRL173.full.tar.gz", 
+  "NWTCOM": "ftp://135.251.249.250/dft/SP17.3/build/NWTCOM111/R51/20160912/NWTCOM111.full.tar.gz", 
+  "EPPSM": "ftp://135.251.249.250/dft/SP17.3/build/EPPSM173/Phase3/R51/20171127/EPPSM173.full.tar.gz", 
+  "EPPSA": "ftp://135.251.249.250/dft/SP17.3/build/EPPSA173/Phase4DebugOFF/R51/20181210/EPPSA173.full.tar.gz", 
+  "GATEWAY": "ftp://135.251.249.250/dft/SP17.3/build/GATEWAY173/R51/20161122/GATEWAY173.full.tar.gz"
+}

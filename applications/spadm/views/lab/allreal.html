@@ -1,0 +1,41 @@
+{{
+    left_sidebar_enabled=True
+    right_sidebar_enabled=False
+}}
+
+{{extend 'layout.html'}}
+
+{{include 'labsupporttype.html'}} 
+
+<br>
+<br>
+
+<div class="col-md-8 text-center">
+    <h4 class="text-info">Real Lab Support</h4>
+</div>
+<br>
+<br>
+
+<form  action="{{=URL('lab', 'labsupportajax')}}" method="post">
+    <input type="hidden" name="subtype" value="Real Lab Support" />
+    <input type="hidden" name="errn" value="errreal" />
+    <div class="row">
+        <div class="col-md-1 col-xs-1"></div>
+        <div class="col-md-10">
+            <label  class="control-label">Title</label>
+            <input class="form-control input" name="title" />
+            <br>
+            <label class="control-label">Type your requirement</label>
+            <textarea class="form-control input-lg" name="comment"></textarea>
+        </div>
+    </div>         
+    <br>
+    <br>
+    <div class="col-md-8 text-center">
+        <button  class="btn btn-primary">Submit</button>
+    </div>
+</form>
+
+{{block left_sidebar}}
+{{include 'left_sidemenu.html'}}
+{{end}}

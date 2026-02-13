@@ -1,0 +1,50 @@
+{{
+left_sidebar_enabled=True
+right_sidebar_enabled=True
+}}
+
+{{extend 'layout.html'}}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="jumbotron">
+                <h3>Lab Request</h3>
+                <h5>Request and Return testing labs</h5>
+                <p><a class="btn btn-primary btn-lg" href="{{=URL(c='lab', f='kvmatca')}}" role="button">Go</a></p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="jumbotron">
+                <h3>QA</h3>
+                <h5>Quality</h5>
+                <p><a class="btn btn-primary btn-lg" href="{{=URL(c='qa', f='index')}}" role="button">Go</a></p>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="jumbotron">
+                <h3>AMA Conversion</h3>
+                <h5>Encode ama result with JSON Format</h5>
+                <p><a class="btn btn-primary btn-lg" href="{{=URL(c='ama2json', f='index')}}" role="button">Go</a></p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="jumbotron">
+                <h3>Vortex UT</h3>
+                <h5>Validate and Verify Vortex Rules Offline</h5>
+                <p><a class="btn btn-primary btn-lg" href="{{=URL(c='vortex', f='index')}}" role="button">Go</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+{{block left_sidebar}}
+{{include 'left_sidemenu.html'}}
+{{end}}
+
+{{block right_sidebar}}
+{{include 'left_sidemenu.html'}}
+{{end}}

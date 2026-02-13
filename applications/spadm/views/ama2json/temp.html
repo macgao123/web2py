@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head lang="en">
+    <meta charset="UTF-8">
+    <title></title>
+</head>
+<body>
+
+<div class="web2py_grid ">
+    <div class="web2py_console  ">
+        <a class="button btn btn-default" href="/ama2json/default/ama_layout/new/ama_layout">
+            <span class="icon plus icon-plus glyphicon glyphicon-plus"></span>
+            <span class="buttontext button" title="Add record to database">Add Record</span>
+        </a>
+        <form action="/ama2json/default/ama_layout" enctype="multipart/form-data" method="GET">
+            <input class="form-control" id="w2p_keywords" name="keywords" onfocus="jQuery(&#x27;#w2p_query_fields&#x27;).change();jQuery(&#x27;#w2p_query_panel&#x27;).slideDown();" type="text" value="" />
+            <input class="btn btn-default" type="submit" value="Search" />
+            <input class="btn btn-default" onclick="jQuery(&#x27;#w2p_keywords&#x27;).val(&#x27;&#x27;);" type="submit" value="Clear" />
+        </form><div id="w2p_query_panel" style="display:none;">
+        <select class="form-control" id="w2p_query_fields" onchange="jQuery(&#x27;.w2p_query_row&#x27;).hide();jQuery(&#x27;#w2p_field_&#x27;+jQuery(&#x27;#w2p_query_fields&#x27;).val().replace(&#x27;.&#x27;,&#x27;-&#x27;)).show();" style="float:left">
+            <option value="ama_layout.id">Id</option>
+            <option value="ama_layout.seq_num">Seq Num</option>
+            <option value="ama_layout.field_length">Field Length</option>
+            <option value="ama_layout.field_type">Field Type</option>
+            <option value="ama_layout.field_name">Field Name</option>
+        </select><div class="w2p_query_row" id="w2p_field_ama_layout-id" style="display:none">
+        <select class="form-control">
+            <option value="=">=</option>
+            <option value="!=">!=</option>
+            <option value="&lt;">&lt;</option>
+            <option value="&gt;">&gt;</option>
+            <option value="&lt;=">&lt;=</option>
+            <option value="&gt;=">&gt;=</option>
+            <option value="in">in</option>
+            <option value="not in">not in</option>
+        </select><input class="id form-control" id="w2p_value_ama_layout-id" type="text" />
+        <input class="btn btn-default" onclick="w2p_build_query(&#x27;new&#x27;,&#x27;ama_layout.id&#x27;)" title="Start building a new search" type="button" value="New Search" />
+        <input class="btn btn-default" onclick="w2p_build_query(&#x27;and&#x27;,&#x27;ama_layout.id&#x27;)" title="Add this to the search as an AND term" type="button" value="+ And" />
+        <input class="btn btn-default" onclick="w2p_build_query(&#x27;or&#x27;,&#x27;ama_layout.id&#x27;)" title="Add this to the search as an OR term" type="button" value="+ Or" />
+        <input class="btn btn-default" onclick="jQuery(&#x27;#w2p_query_panel&#x27;).slideUp()" type="button" value="Close" />
+    </div>
+        <div class="w2p_query_row" id="w2p_field_ama_layout-seq_num" style="display:none">
+            <select class="form-control">
+                <option value="=">=</option>
+                <option value="!=">!=</option>
+                <option value="&lt;">&lt;</option>
+                <option value="&gt;">&gt;</option>
+                <option value="&lt;=">&lt;=</option>
+                <option value="&gt;=">&gt;=</option>
+                <option value="in">in</option>
+                <option value="not in">not in</option>
+            </select>
+            <input class="form-control" id="w2p_value_ama_layout-seq_num" name="seq_num" type="text" value="" />
+            <input class="btn btn-default" onclick="w2p_build_query(&#x27;new&#x27;,&#x27;ama_layout.seq_num&#x27;)" title="Start building a new search" type="button" value="New Search" />
+            <input class="btn btn-default" onclick="w2p_build_query(&#x27;and&#x27;,&#x27;ama_layout.seq_num&#x27;)" title="Add this to the search as an AND term" type="button" value="+ And" />
+            <input class="btn btn-default" onclick="w2p_build_query(&#x27;or&#x27;,&#x27;ama_layout.seq_num&#x27;)" title="Add this to the search as an OR term" type="button" value="+ Or" />
+            <input class="btn btn-default" onclick="jQuery(&#x27;#w2p_query_panel&#x27;).slideUp()" type="button" value="Close" />
+        </div>
+        <div class="w2p_query_row" id="w2p_field_ama_layout-field_length" style="display:none">
+            <select class="form-control">
+                <option value="=">=</option>
+                <option value="!=">!=</option>
+                <option value="&lt;">&lt;</option>
+                <option value="&gt;">&gt;</option>
+                <option value="&lt;=">&lt;=</option>
+                <option value="&gt;=">&gt;=</option>
+                <option value="in">in</option>
+                <option value="not in">not in</option>
+            </select>
+            <input class="form-control" id="w2p_value_ama_layout-field_length" name="field_length" type="text" value="" />
+            <input class="btn btn-default" onclick="w2p_build_query(&#x27;new&#x27;,&#x27;ama_layout.field_length&#x27;)" title="Start building a new search" type="button" value="New Search" />
+            <input class="btn btn-default" onclick="w2p_build_query(&#x27;and&#x27;,&#x27;ama_layout.field_length&#x27;)" title="Add this to the search as an AND term" type="button" value="+ And" />
+            <input class="btn btn-default" onclick="w2p_build_query(&#x27;or&#x27;,&#x27;ama_layout.field_length&#x27;)" title="Add this to the search as an OR term" type="button" value="+ Or" />
+            <input class="btn btn-default" onclick="jQuery(&#x27;#w2p_query_panel&#x27;).slideUp()" type="button" value="Close" />
+        </div>
+        <div class="w2p_query_row" id="w2p_field_ama_layout-field_type" style="display:none">
+            <select class="form-control">
+                <option value="=">=</option>
+                <option value="!=">!=</option>
+                <option value="&lt;">&lt;</option>
+                <option value="&gt;">&gt;</option>
+                <option value="&lt;=">&lt;=</option>
+                <option value="&gt;=">&gt;=</option>
+                <option value="in">in</option>
+                <option value="not in">not in</option>
+            </select><input class="form-control" id="w2p_value_ama_layout-field_type" name="field_type" type="text" value="" />
+            <input class="btn btn-default" onclick="w2p_build_query(&#x27;new&#x27;,&#x27;ama_layout.field_type&#x27;)" title="Start building a new search" type="button" value="New Search" />
+            <input class="btn btn-default" onclick="w2p_build_query(&#x27;and&#x27;,&#x27;ama_layout.field_type&#x27;)" title="Add this to the search as an AND term" type="button" value="+ And" />
+            <input class="btn btn-default" onclick="w2p_build_query(&#x27;or&#x27;,&#x27;ama_layout.field_type&#x27;)" title="Add this to the search as an OR term" type="button" value="+ Or" />
+            <input class="btn btn-default" onclick="jQuery(&#x27;#w2p_query_panel&#x27;).slideUp()" type="button" value="Close" />
+        </div><div class="w2p_query_row" id="w2p_field_ama_layout-field_name" style="display:none">
+        <select class="form-control">
+            <option value="=">=</option>
+            <option value="!=">!=</option>
+            <option value="&lt;">&lt;</option>
+            <option value="&gt;">&gt;</option>
+            <option value="&lt;=">&lt;=</option>
+            <option value="&gt;=">&gt;=</option>
+            <option value="starts with">starts with</option>
+            <option value="contains">contains</option>
+            <option value="in">in</option>
+            <option value="not in">not in</option>
+        </select><input class="string form-control" id="w2p_value_ama_layout-field_name" type="text" />
+        <input class="btn btn-default" onclick="w2p_build_query(&#x27;new&#x27;,&#x27;ama_layout.field_name&#x27;)" title="Start building a new search" type="button" value="New Search" />
+        <input class="btn btn-default" onclick="w2p_build_query(&#x27;and&#x27;,&#x27;ama_layout.field_name&#x27;)" title="Add this to the search as an AND term" type="button" value="+ And" />
+        <input class="btn btn-default" onclick="w2p_build_query(&#x27;or&#x27;,&#x27;ama_layout.field_name&#x27;)" title="Add this to the search as an OR term" type="button" value="+ Or" />
+        <input class="btn btn-default" onclick="jQuery(&#x27;#w2p_query_panel&#x27;).slideUp()" type="button" value="Close" />
+    </div>
+    </div>
+        <script><!--
+
+        jQuery('#w2p_query_fields input,#w2p_query_fields select').css(
+            'width','auto');
+        jQuery(function(){web2py_ajax_fields('#w2p_query_fields');});
+        function w2p_build_query(aggregator,a) {
+          var b=a.replace('.','-');
+          var option = jQuery('#w2p_field_'+b+' select').val();
+          var value = jQuery('#w2p_value_'+b).val().replace('"','\\"');
+          var s=a+' '+option+' "'+value+'"';
+          var k=jQuery('#w2p_keywords');
+          var v=k.val();
+          if(aggregator=='new') k.val(s); else k.val((v?(v+' '+ aggregator +' '):'')+s);
+        }
+
+</body>
+</html>

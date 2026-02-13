@@ -1,0 +1,23 @@
+{{
+left_sidebar_enabled=True
+right_sidebar_enabled=False
+}}
+
+{{extend 'layout.html'}}
+
+{{if globals().get('json_form',False): }}
+{{=json_form}}
+{{pass}}
+
+{{block left_sidebar}}
+{{include 'left_sidemenu.html'}}
+{{end}}
+
+{{block internal_js}}
+<script>
+  $(document).ready(function(){
+    $('#{{=active_modal}}').modal('show');
+    $('select').addClass('form-control');
+  });
+</script>
+{{end}}

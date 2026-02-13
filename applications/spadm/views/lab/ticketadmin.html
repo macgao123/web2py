@@ -1,0 +1,123 @@
+{{
+    left_sidebar_enabled=True
+    right_sidebar_enabled=False
+}}
+
+{{extend 'layout.html'}}
+<div class="row">
+    <div class="col-md-1 col-xs-1"></div>
+    <div class="dropdown">
+        <button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenu" data-toggle="dropdown">
+            Admin Type
+            <span class="caret"></span>
+        </button>
+        <ul class="dropdown-menu" role="menu" aria-labelledby="dropdownMenu">
+            <li role="presentation"><a role="menuitem" tabindex="-1" href="{{=URL('lab', 'ticketadmin')}}">Ticket To Resolve</a></li>
+            <li role="presentation"><a role="menuitem" tabindex="-1" href="{{=URL('lab', 'kvmlabadmin')}}">KVM Lab Usage</a></li>
+            <li role="presentation"><a role="menuitem" tabindex="-1" href="{{=URL('lab', 'ticketowner')}}">Ticket Owner</a></li>
+            <li role="presentation"><a role="menuitem" tabindex="-1" href="{{=URL('lab', 'managerinfo')}}">Manager Info</a></li>
+            <li role="presentation"><a role="menuitem" tabindex="-1" href="{{=URL('lab', 'labuserinfo')}}">Lab User Info</a></li>
+            <li role="presentation"><a role="menuitem" tabindex="-1" href="{{=URL('lab', 'reallab')}}">Real Lab</a></li>
+            <li role="presentation"><a role="menuitem" tabindex="-1" href="{{=URL('lab', 'expired_reminder')}}">Expired Reminder</a></li>
+        </ul>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12"><h4 class="text-info text-center">All Tickets to Resolve</h4></div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <table class="table table-striped">
+            <tr>
+                <th>Ticket Id </th>
+                <th>User </th>
+                <th>Status </th>
+                <th>Type </th>
+                <th>Lab </th>
+                <th>Hours </th>
+                <th style="text-align:center" colspan="3">Action </th>
+            </tr>
+
+            {{for row in kvm_rows:}}
+            <tr>
+            <form role="form" enctype="multipart/form-data" action="{{=URL('lab', 'closekvm')}}" method="post">
+                <td style="width: 80px;">{{=row['id']}}</td>                
+                <td style="width: 120px;">{{=row['labuser']}}</td>
+                <td style="width: 80px;">{{=row['status']}}</td>
+                {{if row['labtype'] == 'KVM ATCA' or row['labtype'] == 'Openstack-OCS':}}
+                    <td style="width: 640px;">{{=row['labtype']}}: &nbsp &nbsp mCAS:&nbsp {{=row['ptversion']}}, Release:&nbsp {{=row['release']}}, SS7:&nbsp {{=row['ss7']}},&nbsp &nbsp Number:&nbsp {{=row['number']}},&nbsp &nbsp DB Type:&nbsp {{=row['dbtype']}}, &nbsp NDB Build Version:&nbsp {{=row['ndbversion']}}, Feature: &nbsp {{=row['featureid']}}</td>
+                    <td style="width: 80px;">
+                        <!-- form role="form" enctype="multipart/form-data" action="{{=URL('lab', 'closekvm')}}" method="post" -->
+                        <select name="labname" multiple="multiple" id="selectlab" style="width: 100px">
+                            {{for i in lab_rows:}}
+                                {{if i['labtype'] == 'KVM ATCA' or i['labtype'] == 'Openstack-OCS':}}
+                                    <option value="{{=i['labname']}}">{{=i['labname']}}</option>
+                                {{pass}}
+                            {{pass}}
+                        </select>
+                        <!-- /form -->
+                    </td>
+                {{elif row['labtype'] == 'KVM eSM' or row['labtype'] == 'Openstack-ESM':}}
+                    <td style="width: 640px;">{{=row['labtype']}}: &nbsp &nbsp eSM:&nbsp {{=row['ptversion']}}, Release:&nbsp {{=row['release']}},&nbsp &nbsp Number:&nbsp {{=row['number']}},&nbsp &nbsp HA:&nbsp {{=row['ha']}}, &nbsp HaWith:&nbsp {{=row['hawith']}}</td>
+                    <td style="width: 80px;">
+                        <!-- form role="form" enctype="multipart/form-data" action="{{=URL( 'lab', 'closekvm')}}" method="post" -->
+                        <select name="labname" multiple="multiple" id="selectlab" style="width: 100px;">
+                            {{for i in lab_rows:}}
+                                {{if i['labtype'] == 'KVM eSM' or i['labtype'] == 'Openstack-ESM':}}
+                                    <option value="{{=i['labname']}}">{{=i['labname']}}</option>
+                                {{pass}}
+                            {{pass}}
+                        </select>
+                        <!-- /form -->
+                    </td>
+                {{pass}}
+                
+                <td style="width: 80px;"><input style="width: 80px" class="from-control input-sm" type="text" name="spenttime"></td>
+                <td width="5%" style="text-align:center">
+                    <input type="text" name="id" value="{{=row['id']}}" style="display:none;" />
+                    <button name='assign' type="submit" class="btn btn-primary">Assign</button>
+                </td>
+                <td width="5%" style="text-align:center"><button type="submit" class="btn btn-primary">Close</button></td>
+                <td width="5%"><button type="submit" class="btn btn-primary" name="revoke" value="revoke">Cancel</button></td>
+            </form>
+            </tr>
+            {{pass}}
+            
+            {{for row in tr_rows:}}
+            <tr>
+                <td style="width: 80px;">{{=row['id']}}</td>
+                <td style="width: 120px;">{{=row['labuser']}}</td>
+                <td style="width: 80px;">{{=row['status']}}</td>
+                <td style="width: 640px;">{{=row['tickettype']}}: &nbsp &nbsp title:{{=row['title']}}</td>
+                <form role="form" enctype="multipart/form-data" action="{{=URL('lab', 'closetr')}}" method="post">
+                    <td style="width: 80px;"></td>
+                    <td style="width: 80px;"><input class="from-control input-sm" type="text" name="spenttime" style="width: 80px"></td>
+                    <input type="text" name="id" value="{{=row['id']}}" style="display:none;" />
+                    <td width="5%" style="text-align:center"> <button type="submit" class="btn btn-primary">Close</button></td>
+                    <td width="5%"><button type="submit" class="btn btn-primary" name="revoke" value="revoke">Cancel</button></td>
+                </form>
+            </tr>
+            {{pass}}
+        </table>
+    </div>
+</div>
+
+{{block left_sidebar}}
+    {{include 'left_sidemenu.html'}}
+{{end}}
+
+{{block internal_js}}
+    <link rel="stylesheet" href="{{=URL('static', 'css/jquery.dataTables.min.css')}}">
+    <link rel="stylesheet" href="{{=URL('static', 'css/jquery.multiselect.css')}}">
+    <script src="{{=URL('static','js/jquery.dataTables.min.js')}}"></script>
+    <script src="{{=URL('static','js/jquery.multiselect.min.js')}}"></script>
+
+    <script type="text/javascript">  
+        $(document).ready(function(){  
+            //$("#selectlab").multiselect();  
+            $("select").multiselect();
+        });  
+    </script>
+{{end}}

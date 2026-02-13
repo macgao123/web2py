@@ -1,0 +1,19 @@
+{
+  "status": "Succeed", 
+  "err_detail": "", 
+  "err_title": "", 
+  "spa_state": {
+    "DIAMCL": "EQP", 
+    "DROUTER223": "EQP", 
+    "GATEWAY": "EQP"
+  }, 
+  "ndb_efix": "", 
+  "db_state": {}, 
+  "spa_install_status": {
+    "DIAMCL": true, 
+    "DROUTER223": true, 
+    "GATEWAY": true
+  }, 
+  "labname": "CHSP07A", 
+  "mcas_efix": ""
+}

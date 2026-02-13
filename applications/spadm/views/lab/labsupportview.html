@@ -1,0 +1,52 @@
+{{
+    left_sidebar_enabled=True
+    right_sidebar_enabled=False
+}}
+
+{{extend 'layout.html'}}
+
+
+<h4 class="text-danger text-center">{{=title}}</h4>
+<div class="row">
+    <div class="col-md-1 col-xs-1"></div>
+    <div class="col-md-10 col-xs-10">
+    <table id="commentview" class="display" cellspacing="0" width="100%">
+        <thead><tr><th>Comments</th></tr></thead>
+        <tbody>
+        {{for i in comment_l:}}
+        {{if i == comment_l[0]:}}
+        <tr><td><h4 class="text-info">{{=i}}</h4></td></tr><br>
+        {{else:}}
+      <tr><td><h4 class="text-info">  {{=''.join(i.split('#')[:-2])}}</h4>
+         <h5 class="text-danger"> Update By {{=i.split('#')[-1]}} At {{=i.split('#')[-2]}}</h5></td></tr>
+        {{pass}}{{pass}}
+        </tbody>
+    </table>
+    </div>
+
+</div><br>
+        <form role="form" action="{{=URL( 'lab', 'addcomment', vars=dict(id=id, title=title))}}" method="post">
+            <div class="row">
+        <div class="col-md-1 col-xs-1"></div>
+        <div class="col-md-10 text-center">
+            <textarea name="comment" class="form-control input-lg"></textarea><br>
+ 		<button type="submit" class="btn btn-primary">New Comment</button>
+            </div>
+          </div>
+    </form>
+
+{{block left_sidebar}}
+{{include 'left_sidemenu.html'}}
+{{end}}
+
+{{block internal_js}}
+<script src="{{=URL('static','js/jquery.dataTables.min.js')}}"></script>
+<link rel="stylesheet" href="{{=URL('static', 'css/jquery.dataTables.min.css')}}">
+<script>
+    $(document).ready(function() {
+        $('#commentview').DataTable({
+            ordering: false
+        });
+    });
+</script>
+{{end}}

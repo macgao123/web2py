@@ -1,0 +1,126 @@
+{{
+left_sidebar_enabled=True
+right_sidebar_enabled=False
+}}
+
+{{extend 'layout.html'}}
+<nav class="navbar navbar-default">
+    <div class="container-fluid">
+        <div class="navbar-header">
+            <a class="navbar-brand">Report</a>
+        </div>
+        <div class="collapse navbar-collapse">
+            <ul class="nav navbar-nav">
+                <li><a href="{{=URL('spadm','lab','reportbymanager')}}">By Manager <span class="sr-only">(current)</span></a></li>
+                <li><a href="{{=URL('spadm','lab','reportbyroles')}}">By Role</a></li>
+                <li><a href="{{=URL('spadm','lab','reportbyvmtype')}}">By VM Type</a></li>
+                <li><a href="{{=URL('spadm','lab','reportbyrelease')}}">By Release</a></li>
+                <li><a href="{{=URL('spadm','lab','reportbyusage')}}">By Usage</a></li>
+                 <li><a href="{{=URL('spadm','lab','reportbyspa')}}">By SPA</a></li>
+                <li><a href="{{=URL('spadm','lab','reportutbyrelease')}}">UT By Release</a></li>
+                <li  class="active"><a href="{{=URL('spadm','lab','reportutbyteam')}}">UT By Team</a></li>
+            </ul>
+        </div>
+
+    </div>
+    <br>
+    <div id="main" style="height:400px;"></div>
+</nav>
+
+{{block left_sidebar}}
+{{include 'left_sidemenu.html'}}
+        <script src="{{=URL('static', 'js/echarts.js')}}"></script>
+        <script type="text/javascript">
+        require.config({
+            paths: {
+                echarts: '{{=URL('static','js')}}'
+            }
+        });
+            require(
+                    [
+                            'echarts',
+                            'echarts/chart/pie'
+                    ],
+                    DrawChart
+                    );
+        var myChart;
+            function DrawChart  (ec) {
+                        myChart = ec.init(document.getElementById('main'));
+                        myChart.showLoading({
+                            text: "Loading . . ."
+                        });
+                        var options = {
+                            title: {
+                                text: "Count as Manager Field",
+                                x: "center"
+                            },
+                            tooltip: {
+                                trigger: 'item',
+                                formatter: "{a} <br/> {b} : {c} ({d}%)"
+                            },
+                            legend: {
+                                orient: 'vertical',
+                                x : "left",
+                                data: []
+                            },
+                            toolbox: {
+                                show: true,
+                                feature: {
+                                    mark: {show: true},
+                                    dataView: {show:true, readonly:false},
+                                    restore: {show: true},
+                                    saveAsImage: {show:true}
+                                }
+                            },
+                            calculable: true,
+                            series: [
+                                {
+                                    name: "Total labs by manager",
+                                    type: "pie",
+                                    radius : '55%',
+                                    itemStyle : {
+                                        normal : {
+                                            label : {
+                                                position : 'outer',
+                                                formatter : function (a,b,c,d) {return b +' ' + (d - 0).toFixed(0) + '%'}
+                                                    },
+                                                labelLine : {
+                                                    show : true
+                                                        }
+                                                },
+                                                emphasis : {
+                                                    label : {
+                                                        show : false
+                                                            }
+                                                                     }
+
+                                                             },
+                                    center: ['50%', '60%'],
+                                    data: []
+                                 }
+                            ]
+
+                        };
+                    $.ajax({
+                            type: "post",
+                            url: "{{=URL('spadm','lab','reportbymanagerajax')}}",
+                            dataType: "json",
+                            success: function (data) {
+                                if (data) {
+                                    options.legend.data = data.legend;
+                                    options.series[0].data = data.series;
+                                    myChart.hideLoading();
+                                    myChart.setOption(options);
+
+                                }
+
+                            },
+                            error: function(errmsg) {
+                                alert("Failed to load data");
+                            }
+                        });
+        }
+
+
+    </script>
+{{end}}

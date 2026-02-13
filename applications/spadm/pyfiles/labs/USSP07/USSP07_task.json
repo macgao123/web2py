@@ -1,0 +1,32 @@
+{
+  "id_date": "Fri May 13 22:20:47 2022",
+  "protocol": "ITU",
+  "ndb_version": "",
+  "ndb_efix": "",
+  "type": "weekly",
+  "labname": "USSP07",
+  "rmdb": [],
+  "db": [
+    "ACMDB",
+    "AECIDB",
+    "AIRTDB",
+    "CTRTDB",
+    "GPRSSIM",
+    "SIMDB"
+  ],
+  "platform": "",
+  "release": "SP22.3",
+  "rmspa": [
+    "DIAMCL",
+    "GATEWAY",
+    "DROUTER"
+  ],
+  "spa": [
+    "ftp://135.251.249.250/dft/SP21.3/build/DIAMCL/Phase0/R606/20220331/DIAMCL.full.tar.gz",
+    "ftp://135.251.249.250/dft/SP22.3/build/GATEWAY/Phase0/R61/20211213/GATEWAY.full.tar.gz",
+    "ftp://135.251.249.250/dft/SP22.3/build/DROUTER223/Phase0/R612/20220530/DROUTER223.full.tar.gz"
+  ],
+  "plat_reinstall_flag": "0",
+  "mcas_efix": ""
+}
+

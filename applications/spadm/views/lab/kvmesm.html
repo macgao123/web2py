@@ -1,0 +1,242 @@
+{{
+    left_sidebar_enabled=True
+    right_sidebar_enabled=False
+}}
+
+{{extend 'layout.html'}}
+
+<div class ="row">
+    <div class="col-md-1 col-xs-1"></div>
+    <div class="dropdown">
+        <button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenu" data-toggle="dropdown">
+            Ticket Type
+            <span class="caret"></span>
+        </button>
+        <ul class="dropdown-menu" role="menu" aria-labelledby="dropdownMenu">
+            <li role="presentation"><a role="menuitem" tabindex="-1" href="{{=URL('lab', 'kvmatca', vars=dict(labtype='Openstack-OCS'))}}">Openstack-OCS</a></li>
+            <li role="presentation"><a role="menuitem" tabindex="-1" href="{{=URL('lab', 'kvmesm', vars=dict(labtype='Openstack-ESM'))}}">Openstack-ESM</a></li>
+            <li role="presentation"><a role="menuitem" tabindex="-1" href="{{=URL('lab', 'kvmatca', vars=dict(labtype='KVM-ATCA'))}}">KVM ATCA</a></li>
+            <li role="presentation"><a role="menuitem" tabindex="-1" href="{{=URL('lab', 'kvmesm', vars=dict(labtype='KVM-eSM'))}}">KVM eSM</a></li>
+        </ul>
+    </div>
+</div>
+
+<div class="row">
+	<div class="col-md-1 col-xs-1"></div>
+	<div class="col-md-10"><h4 class="page-header text-info text-center">{{=labtype}}</h4></div>
+</div>
+	
+<form role="form" enctype="multipart/form-dat" action="{{=URL('lab', 'kvmticket')}}" method="post">
+    <div class="form-group">
+    <div class="row">
+    <div class="col-md-1 col-xs-1"></div>
+    <div class="col-md-10">
+    <table>
+        <tr>
+            <td width="100"><h5 class="text-info"><a style="color:red">*</a> Date From</h5></td>
+            <td width="200">
+                <div class='input-group date form-date' data-date="" data-date-format="yyyy-mm-dd">
+                    <input type='text' class="form-control input-sm" readonly name="datefrom" id='datetimepicker1'/>
+                    <span class="input-group-addon"><span class="glyphicon glyphicon-th"></span>
+                    </span>
+                </div>       
+            </td>
+            <td width="50"></td>
+            <td width="100"><h5 class="text-info"><a style="color:red">*</a> Date To</h5></td>
+            <td width="200"> 		 	
+                <div class='input-group date form-date' data-date="" data-date-format="yyyy-mm-dd">
+                    <input type='text' class="form-control input-sm" readonly name="dateto" id='datetimepicker2'/>
+                    <span class="input-group-addon"><span class="glyphicon glyphicon-th"></span></span>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td width="100"><h5 class="text-info"><a style="color:red">*</a> Ext No.</h5></td>
+            <td width="200"><input type='text' class="form-control input-sm" name="extno" placeholder="Your extension number"/></td>
+            <td width="50"></td>           
+            <td width="100"><h5 class="text-info"><a style="color:red">*</a> Manager</h5></td>
+            <td width="200"><select class="form-control input-sm" name="manager">
+                {{for i in manager:}}
+                <option>{{=i.manager}}</option>
+                {{pass}}
+            </td>
+        </tr>
+        <tr>					 
+            <td width="100"><h5 class="text-info"><a style="color:red">*</a> Release</h5></td>
+            <td width="200">
+                <select id="release" class="form-control input-sm" name="release" >
+                    <option>26.0</option>
+                    <option>25.0</option>
+                    <option>24.1</option>
+                    <option>24.0</option>
+                    <option>23.0</option>
+                    <option>22.9</option>
+                    <option>22.3</option>
+                    <option>21.9</option>
+                    <option>21.3</option>
+                    <option>20.9</option>
+                    <option>20.3</option>
+                    <option>19.9</option>
+                    <option>19.3</option>
+                    <option>18.9</option>
+                    <option>18.3</option>
+                    <option>17.9</option>
+                    <option>17.3</option>
+                    <option>31.2</option>
+                    <option>31.1</option>
+                    <option>28.19</option>
+                    <option>28.18</option>
+                    <option>28.17</option>
+                    <option>28.16</option>
+                </select>
+            </td>
+            <td width="50"></td>
+            <td width="100"><h5 class="text-info"><a style="color:red">*</a> eSM Platform Version</h5></td>
+            <td width="200">
+                <select id="ptversion" class="form-control input-sm" name="ptversion">
+                    <option>R26SU0</option>
+                    <option>R25SU0</option>
+                    <option>R24SU1</option>
+                    <option>R24SU0</option>
+                    <option>R23SU0</option>
+                    <option>R22SU9</option>
+                    <option>R22SU3</option>
+                    <option>R21SU9</option>
+                    <option>R21SU3</option>
+                    <option>R20SU9</option>
+                    <option>R20SU3</option>
+                    <option>R19SU9</option>
+                    <option>R19SU3</option>
+                    <option>R18SU9</option>
+                    <option>R18SU3</option>
+                    <option>R17SU9</option>
+                    <option>R17SU3</option>
+                    <option>R31SU2</option>
+                    <option>R31SU1</option>
+                    <option>R30SU6</option>
+                    <option>R30SU5</option>
+                    <option>R30SU4</option>
+                    <option>R30SU3</option>
+                    <option>R30SU2</option>
+                    <option>R30SU1.1</option>                                               
+                </select>
+            </td>				
+        </tr>
+        <tr>
+            <td width="100">
+                <table>
+                    <tr>
+                        <td><h5 class="text-info">HA</h5></td>
+                        <td width="20"></td>
+                        <td><input type="checkbox" class="checkbox" name="ha" value="yes" onclick="qaq(this)"></td>
+                    </tr>
+                </table>
+            </td>
+            <td width="200">
+                <table>
+                    <tr>
+                        <td><h5 class="text-info">HA with</h5></td>
+                        <td width="5"></td>
+                        <td width="140"><input id="ha" class="form-control input-sm" type="text" name="hawith" disabled></td>
+                    </tr>
+                </table>
+            </td>
+            <td width="50"></td>
+            <td width="100"><h5 class="text-info" style="display:none;"><a style="color:red">*</a> Quantity</h5></td>
+            <td><select type="text" class="form-control input-sm" name="number2" style="display:none;">
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5</option>
+                <option>6</option>
+            </td>
+        </tr>
+        <tr>
+            <td><input type="text" name="labtype" value={{=labtype}} style="display:none;"/></td>
+            <td><input type="number" name="number" value="1" style="display:none;"/></td>
+        </tr>
+    </table>
+    </div>	
+    </div>		
+    <br>	
+    <div class="row">
+        <div class="col-md-1 col-xs-1"></div>
+        <div class="col-md-10 text-center">
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </div>
+    </div>
+</form>
+
+{{block left_sidebar}}
+    {{include 'left_sidemenu.html'}}
+{{end}}
+
+{{block internal_js}}
+<script>
+	$(document).ready(function() {
+        $('#datetimepicker1').datepicker({
+            dateFormat: "yy-mm-dd"
+        });
+        $('#datetimepicker2').datepicker({
+            dateFormat: "yy-mm-dd"
+        });
+	
+        modal = $('#exampleModal')
+        modal.on('show.bs.modal', function (event) {
+            var btn = modal.find('#labsubmit')
+            var button = $(event.relatedTarget) // Button that triggered the modal
+            var recipient = button.data('whatever') // Extract info from data-* attributes
+    
+            // If necessary, you could initiate an AJAX request here (and then do the updating in a callback).
+            // Update the modal's content. We'll use jQuery here, but you could use a data binding library or other methods instead.
+            modal.find('#comment').val('')
+            modal.find('#title').val('')
+            modal.find('.modal-title').text(recipient)
+            // modal.find('.modal-body textarea').val(recipient)
+        
+            btn.off('click')
+            
+            btn.click(function(event) {
+        
+                var title = modal.find('#title').val()
+                var comment = modal.find('#comment').val()
+            
+                $.ajax({
+                    url: '{{=URL("lab", "labsupportajax")}}',
+                    type: 'POST',
+                    data: {supporttype: recipient, comment: comment, title: title},
+                    dataType: 'json',
+                    success: function(data) {
+                        if ((data.title == 'empty') || (data.comment == 'empty')) {
+                                if (data.title == 'empty') {
+                                    $("#titleerror").html('<p style="color:red;  font-style:italic;">This field is required</p>');
+                                };
+                                if (data.comment == 'empty') {
+                                    $("#commenterror").html('<p style="color:red;  font-style:italic;">This field is required</p>');
+                                };
+                            }
+                            else if (data.status == 'ok') {
+                                $("#closebtn").trigger('click');
+                                location.reload();
+                            }
+                        }
+                });
+            });   
+        });
+
+        modal.on('hidden.bs.modal', function(){
+            $(this).removeData('bs.modal');
+        });
+    });
+    
+    function qaq (chk) {
+		var t1 = document.getElementById('ha');
+		if (chk.checked) {
+            t1.disabled=false;
+		} else {
+			t1.disabled=true;
+        }
+    }
+</script>
+{{end}}

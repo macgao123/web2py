@@ -1,0 +1,12 @@
+{
+  "NWTGSM": "ftp://135.251.249.250/n/spaS5001/lx64/NWTGSM066/SU3R50/TAR/DEFAULT/full/NWTGSM066.full.tar", 
+  "EPPSA": "ftp://135.251.249.250/n/spaS5001/lx64/EPPSA179/SU3R50/TAR/DEFAULT/full/EPPSA179.full.tar", 
+  "EPPSM": "ftp://135.251.249.250/n/spaS5001/lx64/EPPSM179/SU3R50/TAR/DEFAULT/full/EPPSM179.full.tar", 
+  "NWTCOM": "ftp://135.251.249.250/n/spaS5001/lx64/NWTCOM111/SU3R50/TAR/DEFAULT/full/NWTCOM111.full.tar", 
+  "EPAY": "ftp://135.251.249.250/n/spaS5001/lx64/EPAY179/SU3R50/TAR/DEFAULT/full/EPAY179.full.tar", 
+  "AethosTest":"ftp://135.251.249.124/dft/SP17.9/build/AethosTest/Phase0/R53/0318/AethosTest.full.tar.gz",
+  "DIAMCL":"ftp://135.251.249.124/dft/SP17.9/build/DIAMCL179/Phase0/R53/0306/DIAMCL179.full.tar.gz",
+  "DROUTER":"ftp://135.251.249.124/dft/SP17.9/build/DROUTER179/Phase0/R53/0205/DROUTER179.full.tar.gz",
+  "GATEWAY":"ftp://135.251.249.124/dft/SP17.9/build/GATEWAY179/Phase0/R53/0409/GATEWAY179.full.tar.gz",
+  "ENWTPPS": "ftp://135.251.249.250/n/spaS5001/lx64/ENWTPPS179/SU3R50/TAR/DEFAULT/full/ENWTPPS179.full.tar"
+}

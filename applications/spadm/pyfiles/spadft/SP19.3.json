@@ -1,0 +1,13 @@
+{
+  "NWTGSM": "ftp://135.251.249.250/dft/SP19.3/build/NWTGSM066/Phase0/R53/1205/NWTGSM066.full.tar.gz", 
+  "DROUTER": "ftp://135.251.249.250/dft/SP19.3/build/DROUTER193/Phase2/R54/0325/DROUTER193.full.tar.gz", 
+  "AethosTest": "ftp://135.251.249.250/dft/SP19.3/build/AethosTest/Phase0/R53/1204/AethosTest.full.tar.gz", 
+  "DIAMCL": "ftp://135.251.249.250/dft/SP19.3/build/DIAMCL193/Phase0/R54/20190416/DIAMCL193.full.tar.gz", 
+  "EPAY": "ftp://135.251.249.250/dft/SP19.3/build/EPAY193/Phase2/R54/0415/EPAY193.full.tar.gz", 
+  "ENWTPPS": "ftp://135.251.249.250/dft/SP19.3/build/ENWTPPS193/Phase2/R53/1210/ENWTPPS193.full.tar.gz", 
+  "ECTRL": "ftp://135.251.249.250/dft/SP19.3/build/ECTRL193/Phase2/R54/0318/ECTRL193.full.tar.gz", 
+  "NWTCOM": "ftp://135.251.249.250/dft/SP19.3/build/NWTCOM114/Phase2/R53/1202/NWTCOM114.full.tar.gz", 
+  "EPPSM": "ftp://135.251.249.250/dft/SP19.3/build/EPPSM193/Phase2/R54/0218/EPPSM193.full.tar.gz", 
+  "EPPSA": "ftp://135.251.249.250/dft/SP19.3/build/EPPSA193/Phase2/R54/0415/EPPSA193.full.tar.gz", 
+  "GATEWAY": "ftp://135.251.249.250/dft/SP18.9/build/GATEWAY/Phase0/R53/0109/GATEWAY.full.tar"
+}

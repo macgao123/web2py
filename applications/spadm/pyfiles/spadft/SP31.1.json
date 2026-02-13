@@ -1,0 +1,14 @@
+{
+  "NWTGSM": "ftp://135.251.249.250/dft/SP31.1/build/NWTGSM066/LX/R50/20160124/NWTGSM066.full.tar.gz", 
+  "DROUTER": "ftp://135.251.249.250/dft/SP31.1/build/DROUTER311/LX/R50/20160621-git/DROUTER311.full.tar.gz", 
+  "AethosTest": "ftp://135.251.249.250/dft/SP31.1/build/AethosTest/LX/R50/20160420-git/AethosTest.full.tar.gz", 
+  "DIAMCL": "ftp://135.251.249.250/dft/SP31.1/build/DIAMCL311/LX/R50/20160628-git/DIAMCL311.full.tar.gz", 
+  "EPAY": "ftp://135.251.249.250/dft/SP31.1/build/EPAY311/LX/R50/20180318/EPAY311.full.tar.gz", 
+  "ENWTPPS": "ftp://135.251.249.250/dft/SP31.1/build/ENWTPPS311/LX/R50/20160425-git/ENWTPPS311.full.tar.gz", 
+  "ECTRL": "ftp://135.251.249.250/dft/SP31.1/build/ECTRL311/LX/R50/0605/ECTRL311.full.tar.gz", 
+  "NWTCOM": "ftp://135.251.249.250/dft/SP31.1/build/NWTCOM110/LX/R50/20160417-git/NWTCOM110.full.tar.gz", 
+  "EPPSM": "ftp://135.251.249.250/dft/SP31.1/build/EPPSM311/LX/R50/automation/EPPSM311.full.tar.gz", 
+  "GPRSCC": "ftp://135.251.249.250/dft/SP31.1/build/GPRSCC311/LX/R50/20160424-git/GPRSCC311.full.tar.gz", 
+  "EPPSA": "ftp://135.251.249.250/dft/SP31.1/build/EPPSA311/LX/R50/0606/EPPSA311.full.tar.gz", 
+  "GATEWAY": "ftp://135.251.249.250/dft/SP31.1/build/GATEWAY311/LX/R50/GATEWAY311.full.tar.gz"
+}

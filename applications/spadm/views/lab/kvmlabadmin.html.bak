@@ -1,0 +1,144 @@
+<!--[if HTML5]><![endif]-->
+<!DOCTYPE html>
+<head>
+    <title>{{=response.title or request.application}}</title>
+    <!--[if !HTML5]>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge{{=not request.is_local and ',chrome=1' or ''}}">
+    <![endif]-->
+    <!-- www.phpied.com/conditional-comments-block-downloads/ -->
+    <!-- Always force latest IE rendering engine
+        (even in intranet) & Chrome Frame
+        Remove this if you use the .htaccess -->
+    
+    <meta charset="utf-8" />    
+    <!-- http://dev.w3.org/html5/markup/meta.name.html -->
+    <meta name="application-name" content="{{=request.application}}" />  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <link rel="stylesheet" href="{{=URL('static', 'css/jquery.dataTables.min.css')}}">
+    <link rel="stylesheet" href="{{=URL('static', 'css/jquery-ui.min.css')}}">
+    <link rel="stylesheet" href="{{=URL('static', 'css/dataTables.editor.min.css')}}">
+    <link rel="stylesheet" href="{{=URL('static', 'css/dataTables.tableTools.css')}}">
+    <link rel="stylesheet" href="{{=URL('static', 'css/bootstrap.min.css')}}">
+        
+    <script src="{{=URL('static','js/jquery-2.1.0.min.js')}}"></script>
+    <script src="{{=URL('static','js/bootstrap.min.js')}}"></script>
+    <script src="{{=URL('static','js/jquery-ui.min.js')}}"></script>
+    <script src="{{=URL('static','js/jquery.dataTables.min.js')}}"></script>
+    <script src="{{=URL('static','js/dataTables.tableTools.min.js')}}"></script>
+    <script src="{{=URL('static','js/dataTables.editor.min.js')}}"></script>
+</head>
+
+<body>
+<br>
+<div class="dropdown">
+<button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenu" data-toggle="dropdown">
+    Admin Type
+    <span class="caret"></span>
+</button>
+<ul class="dropdown-menu" role="menu" aria-labelledby="dropdownMenu">
+    <li role="presentation"><a role="menuitem" tabindex="-1" href="{{=URL('ticketsys', 'home', 'ticketadmin')}}">Ticket To Resolve</a></li>
+    <li role="presentation"><a role="menuitem" tabindex="-1" href="{{=URL('ticketsys', 'home', 'kvmlabadmin')}}">KVM Lab Usage</a></li>
+    <li role="presentation"><a role="menuitem" tabindex="-1" href="{{=URL('ticketsys', 'home', 'ipadmin')}}">IP Usage</a></li>
+</ul>
+</div>
+
+<h4 class="text-info text-center">KVM Lab Usage</h4>
+<table id="kvmlab" class="display" cellspacing="0" width="100%">
+    <thead>
+        <tr>
+            <th width="8%">Lab Name</th>
+            <th width="8%">Lab User</th>
+            <th width="10%">Date From</th>
+            <th width="10%">Date To</th>
+            <th width="5%">Ext No.</th>
+            <th width="8%">PT Version</th>
+            <th width="5%" >SPA</th>
+            <th width="8%">Release</th>
+            <th width="8%">SS7</th>
+            <th width="8%">Test Type</th>
+            <th width="10%">Customer Data</th>
+            <th width="8%">Feature ID</th>
+            <th width="8%">Manager</th>
+            <th width="8%">Lab Type</th>
+            <th width="5%">Free</th>
+            <th width="8%">HA</th>
+            <th width="5%">Mate</th>
+            <th width="15%">Email</th>
+        </tr>
+    </thead>
+</table>
+
+</body>
+<script>
+var editor;
+$(document).ready(function() {
+    editor = new $.fn.dataTable.Editor({
+        ajax: {url: "{{=URL('static', 'ajax.json')}}",
+               create: "{{=URL('ticketsys', 'home', 'createrd')}}",
+               edit: "{{=URL('ticketsys', 'home', 'editrd')}}",
+               remove: {
+                        url: "{{=URL('ticketsys', 'home', 'removerd')}}",
+                        /*data: data[labname]*/
+               }
+        },
+        table: "#kvmlab",
+        fields: [{label: "Lab Name", name: "labname"},
+            {label: "Lab User", name: "labuser"},
+            {label: "Date From", name: "datefrom", type: "date", def: function () { return new Date(); }, dateFormat: $.datepicker.ISO_8601, dateImage: "{{=URL('static', 'images/calender.png')}}"},
+            {label: "Date To", name: "dateto", type: "date", def: function () { return new Date(); }, dateFormat: $.datepicker.ISO_8601, dateImage: "{{=URL('static', 'images/calender.png')}}"},
+            {label: "Ext No.", name: "extno"},
+            {label: "PT Version", name: "ptversion"},
+            {label: "SPA", name: "spa"},
+            {label: "Release", name: "release"},
+            {label: "SS7", name: "ss7"},
+            {label: "Test Type", name: "testtype"},
+            {label: "Customer Data", name: "customerdata"},
+            {label: "Feature ID", name: "featureid"},
+            {label: "Manager", name: "manager"},
+            {label: "Lab Type",name: "labtype"},
+            {label: "Free", name: "free"},
+            {label: "HA", name: "ha"},
+            {label: "Mate", name: "mate"},
+            {label: "Email", name: "email"}
+        ]
+    });
+    $('#kvmlab').DataTable({
+        dom: '<"clear">Tlfrtip',
+        autoWidth: false,
+        ajax: "{{=URL('static', 'ajax.json')}}",
+        columns: [
+            {data: "labname"},
+            {data: "labuser"},
+            {data: "datefrom"},
+            {data: "dateto"},
+            {data: "extno"},
+            {data: "ptversion"},
+            {data: "spa"},
+            {data: "release"},
+            {data: "ss7"},
+            {data: "testtype"},
+            {data: "customerdata"},
+            {data: "featureid"},
+            {data: "manager"},
+            {data: "labtype"},
+            {data: "free"},
+            {data: "ha"},
+            {data: "mate"},
+            {data: "email"}
+        ],
+        tableTools: {
+            sRowSelect: "os",
+            sSwfPath: "{{=URL('static', 'swf/copy_csv_xls_pdf.swf')}}",
+            aButtons: [
+                    {sExtends: "editor_create", editor: editor},
+                    {sExtends: "editor_edit", editor: editor},
+                    {sExtends: "editor_remove", editor: editor},
+                    {sExtends: "collection", sButtonText: "Save", aButtons: ["xls", "pdf"]}
+
+            ]
+        }
+    });
+});
+</script>
+</html>

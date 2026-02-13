@@ -1,0 +1,215 @@
+{{
+    left_sidebar_enabled=True
+    right_sidebar_enabled=False
+}}
+
+{{extend 'layout.html'}}
+
+{{block left_sidebar}}
+    {{include 'left_sidemenu.html'}}
+{{end}}
+<div class="row">
+    <div class="col-xs-6">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h4  style="font-weight:bold"> SurePay Lab Filter:</h4>
+            </div>
+            <div class="panel-body">
+                <form id="labfilter">
+                    <h4> <span class="label label-default">Lab Type</span></h4>
+                    <select class="form-control" id="labtype" name="labtype">
+                        <option>KVM ATCA</option>
+                        <option>KVM eSM</option>
+                        <option>Openstack-OCS</option>
+                        <option>Openstack-ESM</option>                        
+                        <!--  
+                            <option>HP Blade</option>
+                            <option>BONO ATCA</option>
+                            <option>MAS</option>
+                            <option>eSM Linux</option>
+                            <option>eSM Unix</option> 
+                          -->
+                    </select>
+                    <br>
+                    <h4> <span class="label label-default">Which Platform Release?</span></h4>
+                    <input class="form-control" id="ptversion" placeholder="6.1.6" name="ptversion"/>
+                    <br>
+                    <h4> <span class="label label-default">Which Lab(s)?</span></h4>
+                    <div id="selectedlab"></div>
+                    <div id="errorprompt"></div><br>
+                    <div class="row"><div class="col-xs-3"></div> <div class="col-xs-2"> <button type="button" class="btn btn-primary" id="getinfo">Submit</button></div></div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-xs-6">
+       <div class="panel panel-default">
+            <div class="panel-heading">
+                <h4 style="font-weight:bold">SurePay Lab Printer:</h4>
+            </div>
+            <div class="panel-body" id="labinfo"></div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="errorpop" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                <h4 class="modal-title" id="myModalLabel">Warning</h4>
+            </div>
+            <div class="modal-body" id="bodyval"></div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+{{block internal_js}}
+<script>
+    $(document).ready(function() {
+        var reval = $("#labtype").children("option:selected").val();
+
+        if (reval == "KVM ATCA") {
+            $("#selectedlab").load("{{=URL('static', 'html/kvmlab.html')}}");
+        };
+
+        $("#labtype").change(function (event) {
+            event.preventDefault();
+            var reval = $(this).children("option:selected").val();
+
+            if (reval == "KVM ATCA" ) {
+                $("#selectedlab").load("{{=URL('static', 'html/kvmlab.html')}}");
+            }
+            else if (reval == "KVM eSM") {
+                $("#selectedlab").load("{{=URL('static', 'html/kvmlab.html')}}");
+            }
+            /*
+            else if (reval == "MAS") {
+                $("#selectedlab").load("{{=URL('static', 'html/mas.html')}}");
+            }
+            else if (reval == "HP Blade") {
+                $("#selectedlab").load("{{=URL('static', 'html/hpblade.html')}}");
+            }
+             else if (reval == "BONO ATCA") {
+                $("#selectedlab").load("{{=URL('static', 'html/bonoatca.html')}}");
+            }
+             else if (reval == "eSM Linux") {
+                $("#selectedlab").load("{{=URL('static', 'html/esmlinux.html')}}");
+            }
+             else if (reval == "eSM Unix") {
+                $("#selectedlab").load("{{=URL('static', 'html/esmunix.html')}}");
+            }
+            */
+        });
+
+        $("#getinfo").click(function () {
+            var filterval = $("#labfilter").serializeArray();
+
+            $.ajax({
+                type: "post",
+                url: "{{=URL('spadm','lab', 'getlabinfo')}}",
+                data: filterval,
+                dataType: 'json',
+                success: function(data) {
+                    var obj = eval(data);
+                    var html = ''
+                    $(obj).each(function(index) {
+                        var val = obj[index];
+                        if (val.lab == "empty") {
+                            $("#errorprompt").html('<p style="color:red;  font-style:italic">This field is required</p>');
+                        }
+                        else if (val.status == 'norecord') {
+                            //$("#getinfo").popover({content: '<h5 style="color:red;">'+ val.lab + ' does not exist, please remove this lab</h5>', trigger: 'manual', title: '<h4 sytle="font-weight:bold;">Error prompt</h4>', html:true, container: 'body'});
+                            //$("#getinfo").popover('toggle');
+                            html += '<h4> <span class="label label-default">'+ val.name + ':</span></h4>' + 
+                            '<table class="table table-striped">' +
+                            '<tr><td>lab status</td><td>'+ val.status + '</td></tr>'+
+                            '</table>'
+                        }
+                        else if (val.labtype == "KVM ATCA") {
+                            html += '<h4> <span class="label label-default">'+ val.name + ':</span></h4>' +
+                            '<table class="table table-striped">' +
+                            '<tr><td>pilot_float_public_ip</td><td>'+ val.pilot_float_public_ip +'</td></tr>'+
+                            '<tr><td>io_float_public_ip</td><td>'+ val.io_float_public_ip +'</td></tr>'+
+                            '<tr><td>pilot_float_private_ip</td><td>'+ val.pilot_float_private_ip +'</td></tr>'+
+                            '<tr><td>io_float_private_ip</td><td>'+ val.io_float_private_ip +'</td></tr>'+
+                            '<tr><td>ptversion</td><td>'+ val.ptversion +'</td></tr>'+
+                            '<tr><td>ss7</td><td>'+ val.ss7 +'</td></tr>'+
+                            '<tr><td>dbtype</td><td>'+ val.dbtype +'</td></tr>'+
+                            '<tr><td>ndbversion</td><td>'+ val.ndbversion +'</td></tr>'+
+                            '<tr><td>ainet/ainet1</td><td> root/r00t </td></tr>'+
+                            '</table>'
+                        }
+                        else if (val.labtype == "KVM eSM") {
+                            html += '<h4> <span class="label label-default">'+ val.name + ':</span></h4>' +
+                            '<table class="table table-striped">' +
+                            '<tr><td>esm_ip</td><td>'+ val.esm_ip +'</td></tr>'+
+                            '<tr><td>ptversion</td><td>'+ val.ptversion +'</td></tr>'+
+                            '<tr><td>ainet/ainet1</td><td> root/r00t </td></tr>'+
+                            '<tr><td>sms/nsms123</td><td>oraadm/nsms123</td></tr>'+
+                            '</table>'
+                        }
+                        else if (val.labtype == "Openstack-OCS") {
+                            html += '<h4> <span class="label label-default">'+ val.name + ':</span></h4>' +
+                            '<table class="table table-striped">' +
+                            '<tr><td>pilot_float_public_ip</td><td>'+ val.pilot_float_public_ip +'</td></tr>'+
+                            '<tr><td>ptversion</td><td>'+ val.ptversion +'</td></tr>'+
+                            '<tr><td>ss7</td><td>'+ val.ss7 +'</td></tr>'+
+                            '<tr><td>dbtype</td><td>'+ val.dbtype +'</td></tr>'+
+                            '<tr><td>ndbversion</td><td>'+ val.ndbversion +'</td></tr>'+
+                            '<tr><td>ainet/ainet1</td><td> root/r00t </td></tr>'+
+                            '</table>'
+                        }
+                        else if (val.labtype == "Openstack-ESM") {
+                            html += '<h4> <span class="label label-default">'+ val.name + ':</span></h4>' +
+                            '<table class="table table-striped">' +
+                            '<tr><td>esm_ip</td><td>'+ val.esm_ip +'</td></tr>'+
+                            '<tr><td>ptversion</td><td>'+ val.ptversion +'</td></tr>'+
+                            '<tr><td>ainet/ainet1</td><td> root/r00t </td></tr>'+
+                            '<tr><td>sms/nsms123</td><td>oraadm/nsms123</td></tr>'+
+                            '</table>'
+                        }
+                        /*
+                        else if (val.labtype == "MAS") {
+                            html += '<h4> <span class="label label-default">'+ val.name + ':</span></h4>' +
+                            '<table class="table table-striped">' +
+                            '<tr><td>ip address</td><td>'+ val.ip +'</td></tr>'+
+                             '<tr><td>Type</td><td>'+val.labtype+'</td></tr>'+
+                            '<tr><td>HW Type</td><td>'+val.hwtype+'</td></tr>'+
+                            '<tr><td>Owner</td><td>'+val.owner+'</td></tr>'+
+                             '<tr><td>Date From</td><td>'+val.datefrom+'</td></tr>'+
+                            '<tr><td>Date To</td><td>'+val.dateto+'</td></tr>'+
+                            '</table>'
+                        }
+                        else if (val.labtype == "BONO ATCA") {
+                            html += '<h4> <span class="label label-default">'+ val.name + ':</span></h4>' +
+                            '<table class="table table-striped">' +
+                             '<tr><td>Type</td><td>'+val.labtype+'</td></tr>'+
+                            '<tr><td>Blade Quantity</td><td>'+val.blnum+'</td></tr>'+
+                            '<tr><td>0-0-1</td><td>'+ val.ip._0_0_1+'</td></tr>'+
+                            '<tr><td>0-0-9</td><td>'+ val.ip._0_0_9 +'</td></tr>'+
+                             '<tr><td>Pilot VIP</td><td>'+ val.ip.PilotVIP +'</td></tr>'+
+                            '<tr><td>0-0-4</td><td>'+ val.ip._0_0_4 +'</td></tr>'+
+                            '<tr><td>0-0-12</td><td>'+ val.ip._0_0_12 +'</td></tr>'+
+                             '<tr><td>IO VIP</td><td>'+ val.ip.IOVIP +'</td></tr>'+
+                            '<tr><td>Owner</td><td>'+val.owner+'</td></tr>'+
+                             '<tr><td>Date From</td><td>'+val.datefrom+'</td></tr>'+
+                            '<tr><td>Date To</td><td>'+val.dateto+'</td></tr>'+
+                            '</table>'
+                        }
+                        */
+                    });
+                    $("#labinfo").html(html);
+                }
+            });
+        });
+        $("#getinfo").on('blur', function(event) {
+            $(this).popover('destroy');
+            $("#errorprompt").html('');
+        });
+    });
+
+</script>
+{{end}}

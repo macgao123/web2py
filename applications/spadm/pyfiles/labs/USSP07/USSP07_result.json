@@ -1,0 +1,40 @@
+{
+  "status": "Succeed", 
+  "err_detail": "", 
+  "err_title": "", 
+  "spa_state": {
+    "NWTCOM223": "EQP", 
+    "AethosTest": "EQP", 
+    "DIAMCL": "EQP", 
+    "CDRPPGW223": "EQP", 
+    "CDRPP223": "EQP", 
+    "EPPSA223": "EQP", 
+    "NWTGSM066": "EQP", 
+    "DROUTER223": "EQP", 
+    "EPPSM223": "EQP", 
+    "EPAY223": "EQP", 
+    "ENWTPPS223": "EQP", 
+    "ECTRL223": "EQP", 
+    "GATEWAY": "EQP"
+  }, 
+  "ndb_efix": "", 
+  "db_state": {
+    "AIRTDB203": "RDBready", 
+    "HTIDDB223": "RDBready", 
+    "TIDDB223": "RDBready", 
+    "SIMDB223": "RDBready", 
+    "GPRSSIM09": "RDBready", 
+    "AECIDB203": "RDBready", 
+    "ACMDB104": "RDBready", 
+    "CTRTDB223": "RDBready", 
+    "SHRTDB28F": "RDBready", 
+    "DSCDB223": "RDBready"
+  }, 
+  "spa_install_status": {
+    "DIAMCL": true, 
+    "DROUTER223": true, 
+    "GATEWAY": true
+  }, 
+  "labname": "USSP07", 
+  "mcas_efix": ""
+}

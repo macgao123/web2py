@@ -1,0 +1,121 @@
+# -*- coding: utf-8 -*-
+# this file is released under public domain and you can use without limitations
+
+import os, subprocess
+import os.path
+import json, time, uuid
+import traceback
+
+@request.restful()
+def certapi():
+    response.view = 'generic.' + request.extension
+
+    def GET(*args,**vars):
+        patterns = [
+            "/dailylab[dailylab]",
+            "/dailylab/{dailylab.labname}",
+            "/dailylab/{dailylab.labname.startswith}",
+            "/dailylab/{dailylab.labname}/:field",
+            "/kvmlabusage[kvmlabusage]",
+            "/kvmlabusage/{kvmlabusage.labname}",
+            "/kvmlabusage/{kvmlabusage.labname.startswith}",
+            "/kvmlabusage/{kvmlabusage.labname}/:field",
+            "/platform[platform]",
+            "/platform/{platform.release}"
+        ]
+        parser = db.parse_as_rest(patterns, args, vars)
+        if parser.status == 200:
+            return dict(content=parser.response)
+        else:
+            raise HTTP(parser.status, parser.error)
+
+    def POST(tablename, **vars):
+        if not tablename == 'dailylab':
+            raise HTTP(400)
+
+        if "ips" not in vars.keys():
+            labname = vars.pop('labname')
+            return db(db['dailylab'].labname==labname).update(**vars)
+        else:
+            db.dailylab.insert(**vars)
+
+    def PUT(table_name, **vars):
+        try:
+            print ("table_name:{0}, vars:{1}".format(table_name,vars))
+            
+            if not vars or table_name != 'certtask':
+                return 'not receive request data!'
+            
+            for param in ["DB", "SPA", "RMDB", "RMSPA"]:
+                if param in vars.keys():
+                    value = vars.pop(param)
+                    if isinstance(value, str):
+                        value = [ value ]
+                    vars[param.lower()] = value
+            
+            if "ndb" in vars.keys():
+                vars["ndb_version"] = vars.pop("ndb")
+            
+            vars.update({"id_date": time.ctime()})
+            
+            print("insert record to req_install table complete: {0}".format(vars))
+            db.req_install.insert(**vars)
+                        
+            labs = vars["labname"]
+            if isinstance(labs, str):
+                labs = [ labs ]
+            
+            for lab in labs:
+                rows = db(db.dailylab.labname==lab).select()
+                print("rows:{0} {1}".format(type(rows), rows))
+                
+                if not rows:
+                    return "{0} is not in dailylab table.".format(lab)
+
+                if rows[0].status == "Installing":
+                    return "{0} is already in Installing status".format(lab)
+                
+                labDir = "pyfiles/labs/{0}".format(lab)
+                if not os.path.exists(labDir):
+                    os.mkdir(labDir)
+                    
+                taskFile = "{}/{}_task.json".format(labDir, lab)
+                with open(taskFile, 'w') as f:
+                    f.write(json.dumps(vars, indent=2))
+                
+                db(db.dailylab.labname==lab).update(status="Installing")
+                
+                subprocess.call('nohup ./pyscripts/cert.py {0} </dev/null &'.format(lab), shell=True)
+            
+            return "OK"
+            
+        except Exception as e:
+            traceback.print_exc()
+            vars.update({"start_exception":e})
+            vars.pop("id_uuid")
+            task_error_file = "task_error.json"
+            task_error_log = {}
+            if not os.path.exists("task_error.json"):
+                os.mknod(task_error_file)
+               
+            if os.path.getsize(task_error_file) != 0:
+                with open(task_error_file) as f:
+                    task_error_log = json.loads(f.write())
+                    if len(task_error_log) > 10:
+                        task_error_log = {}
+
+            task_error_log.update({id_uuid:vars})
+
+            with open(task_error_file, 'w') as f:
+                 f.write(json.dumps(task_error_log))
+
+            return 'Failed to start task:\n{0}\n{1}'.format(json.dumps(vars), e)
+
+    def DELETE(tablename, id):
+        if not tablename == 'person':
+            raise HTTP(400)
+        else:
+            return db(db['person'].id==id).delete()
+
+
+    return dict(GET=GET, POST=POST,  PUT=PUT, DELETE=DELETE)

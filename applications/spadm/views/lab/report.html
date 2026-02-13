@@ -1,0 +1,31 @@
+{{
+left_sidebar_enabled=True
+right_sidebar_enabled=False
+}}
+
+{{extend 'layout.html'}}
+<nav class="navbar navbar-default">
+    <div class="container-fluid">
+        <div class="navbar-header">
+            <a class="navbar-brand">Report</a>
+        </div>
+        <div class="collapse navbar-collapse">
+            <ul class="nav navbar-nav">
+                <li class="active"><a href="{{=URL('spadm','lab','reportbymanager')}}">By Manager <span class="sr-only">(current)</span></a></li>
+            </ul>
+        </div>
+
+    </div>
+</nav>
+
+{{block left_sidebar}}
+{{include 'left_sidemenu.html'}}
+        <script src="{{=URL('static', 'js/dist/echarts.js')}}"></script>
+        <script type="text/javascript">
+        require.config({
+            paths: {
+                echarts: '{{=URL('static','js/dict')}}'
+            }
+        });
+    </script>
+{{end}}

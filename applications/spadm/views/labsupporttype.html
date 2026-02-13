@@ -1,0 +1,20 @@
+<div class="row">
+    <div class="dropdown">
+        <button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenu" data-toggle="dropdown">
+            LabSupport Type
+            <span class="caret"></span>
+        </button>
+        <ul class="dropdown-menu" role="menu" aria-labelledby="dropdownMenu">
+            <li role="presentation"><a role="menuitem" tabindex="-1" href="{{=URL('lab', 'spadb')}}">Install SPA & RTDB</a></li>
+            <li role="presentation"><a role="menuitem" tabindex="-1" href="{{=URL('lab', 'kvminstall')}}">OCS Reinstall</a></li>
+            <li role="presentation"><a role="menuitem" tabindex="-1" href="{{=URL('lab', 'esminstall')}}">eSM Reinstall</a></li>
+            <li role="presentation"><a role="menuitem" tabindex="-1" href="{{=URL('lab', 'kvmrst')}}">Restart</a></li>
+            <li role="presentation"><a role="menuitem" tabindex="-1" href="{{=URL('lab', 'kvmass')}}">Labs Assigned</a></li>
+        <!--    
+            <li role="presentation"><a role="menuitem" tabindex="-1" href="{{=URL('lab', 'allkvm')}}">KVM Lab Support</a></li>
+            <li role="presentation"><a role="menuitem" tabindex="-1" href="{{=URL('lab', 'allreal')}}">Real Lab Support</a></li>
+            <li role="presentation"><a role="menuitem" tabindex="-1" href="{{=URL('lab', 'eprsmgts')}}">EPRS MGTS Support</a></li>
+        -->
+        </ul>
+    </div>
+</div>

@@ -1,0 +1,45 @@
+{{
+    left_sidebar_enabled=True
+    right_sidebar_enabled=False
+}}
+
+{{extend 'layout.html'}}
+
+   
+<form role="form" enctype="multipart/form-dat" action="{{=URL('vortex', 'vortex_action')}}" method="post"> 
+    <div class="row">
+        <div class="col-md-1 col-xs-1"></div>
+        <div class="col-md-10">
+            <table>
+                <tr>
+                    <td width="150"><h5 class="text-info">Rule file (.rules)</h5></td>
+                    <td width="800"><textarea name="rule_file" resize="none"/>input rule file</textarea></td>
+                </tr>
+                <tr>
+                    <td width="150"><h5 class="text-info">Test case file (.json)</h5></td>
+                    <td width="800"><textarea name="testcase_file" resize="none"/>input testcase file</textarea></td>
+                </tr>
+                <tr>
+                    <td><h5>Actions</h5></td>
+                    <td><select class="form-control input-sm" name="action" id="action">
+                            <option>Validate</option>
+                            <option>Verify</option>
+                            <option>Validate and Verify</option>
+                    </select></td>
+                </tr>
+            </table>
+        </div>
+    </div>   
+    <div class="col-md-8 text-center">
+        <button type="submit" class="btn btn-primary" id="subbtn">Submit</button>
+    </div>
+</form>
+
+
+{{block left_sidebar}}
+    {{include 'left_sidemenu.html'}}
+{{end}}
+
+{{block internal_js}}
+
+{{end}}

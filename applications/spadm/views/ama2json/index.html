@@ -1,0 +1,21 @@
+{{
+    left_sidebar_enabled=True
+    right_sidebar_enabled=False
+}}
+
+{{extend 'layout.html'}}
+
+{{if globals().get('ama_conversion', False):}}
+    {{=ama_conversion}}
+{{pass}}
+
+
+{{block left_sidebar}}
+    {{include 'left_sidemenu.html'}}
+{{end}}
+
+{{block internal_js}}
+<script>
+    {{=submit_js}}
+</script>
+{{end}}

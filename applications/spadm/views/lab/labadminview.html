@@ -1,0 +1,34 @@
+{{
+    left_sidebar_enabled=True
+    right_sidebar_enabled=False
+}}
+
+{{extend 'layout.html'}}
+<div class="row">
+    <div class="col-md-1 col-xs-1"></div>
+    <div class="dropdown">
+        <button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenu" data-toggle="dropdown">
+        Admin Type
+        <span class="caret"></span>
+        </button>
+        <ul class="dropdown-menu" role="menu" aria-labelledby="dropdownMenu">
+            <li role="presentation"><a role="menuitem" tabindex="-1" href="{{=URL('lab', 'ticketadmin')}}">Ticket To Resolve</a></li>
+            <li role="presentation"><a role="menuitem" tabindex="-1" href="{{=URL('lab', 'kvmlabadmin')}}">KVM Lab Usage</a></li>
+            <li role="presentation"><a role="menuitem" tabindex="-1" href="{{=URL('lab', 'ticketowner')}}">Ticket Owner</a></li>
+            <li role="presentation"><a role="menuitem" tabindex="-1" href="{{=URL('lab', 'managerinfo')}}">Manager Info</a></li>
+            <li role="presentation"><a role="menuitem" tabindex="-1" href="{{=URL('lab', 'labuserinfo')}}">Lab User Info</a></li>
+            <li role="presentation"><a role="menuitem" tabindex="-1" href="{{=URL('lab', 'reallab')}}">Real Lab</a></li>
+            <li role="presentation"><a role="menuitem" tabindex="-1" href="{{=URL('lab', 'expired_reminder')}}">Expired Reminder</a></li>
+        </ul>
+    </div>
+</div>
+{{='grid_title' in globals() and H3(grid_title, _class="center") or ''}}
+<div class="row">
+    <div class="col-md-11">
+        {{='grid' in globals() and grid or ''}}
+    </div>
+</div>
+
+{{block left_sidebar}}
+{{include 'left_sidemenu.html'}}
+{{end}}

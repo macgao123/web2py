@@ -1,0 +1,294 @@
+{{
+    left_sidebar_enabled=True
+    right_sidebar_enabled=False
+}}
+
+{{extend 'layout.html'}}
+
+<div class ="row">
+    <div class="col-md-1 col-xs-1"></div>
+    <div class="dropdown">
+        <button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenu" data-toggle="dropdown">
+            Ticket Type
+            <span class="caret"></span>
+        </button>
+        <ul class="dropdown-menu" role="menu" aria-labelledby="dropdownMenu">
+            <li role="presentation"><a role="menuitem" tabindex="-1" href="{{=URL('lab', 'kvmatca', vars=dict(labtype='KVM-ATCA'))}}">KVM ATCA</a></li>
+            <li role="presentation"><a role="menuitem" tabindex="-1" href="{{=URL('lab', 'kvmesm', vars=dict(labtype='KVM-eSM'))}}">KVM eSM</a></li>
+            <li role="presentation"><a role="menuitem" tabindex="-1" href="{{=URL('lab', 'kvmatca', vars=dict(labtype='Openstack-OCS'))}}">Openstack-OCS</a></li>
+            <li role="presentation"><a role="menuitem" tabindex="-1" href="{{=URL('lab', 'kvmesm', vars=dict(labtype='Openstack-ESM'))}}">Openstack-ESM</a></li>
+        </ul>
+    </div>
+</div>
+
+<div class="row">
+	<div class="col-md-1 col-xs-1"></div>
+	<div class="col-md-10"><h4 class="page-header text-info text-center">{{=labtype}}</h4></div>
+</div>
+
+<form role="form" enctype="multipart/form-dat" action="{{=URL('lab', 'kvmticket')}}" method="post">
+	<div class="form-group">
+        <div class="row">
+            <div class="col-md-1 col-xs-1"></div>
+            <div class="col-md-10">
+                <table>
+                    <tr>
+                        <td width="130"><h5 class="text-info"><a style="color:red">*</a> Date From</h5></td>
+                        <td width="200">
+                            <div class='input-group date form-date'  data-date="" data-date-format="yyyy-mm-dd">
+                                <input type='text' class="form-control input-sm" readonly name="datefrom" id='datetimepicker1'/>
+                                <span class="input-group-addon"><span class="glyphicon glyphicon-th"></span></span>
+                            </div>
+                        </td>
+                        <td width="50"></td>                   
+                        <td width="120"><h5 class="text-info"><a style="color:red">*</a> Date To</h5></td>
+                        <td width="200">
+                            <div class='input-group date form-date' data-date="" data-date-format="yyyy-mm-dd">
+                                <input type='text' class="form-control input-sm" readonly name="dateto" id='datetimepicker2'/>
+                                <span class="input-group-addon"><span class="glyphicon glyphicon-th"></span></span>
+                            </div>
+                        </td>
+                        <td width="20"></td>
+                        <td><h5 class="text-info">'Date To' - 'Data From' &lt; 60 days</h5></td>
+                    </tr>	 		
+                    <tr>
+                        <td width="120"><h5 class="text-info"><a style="color:red">*</a> Feature ID</h5></td>
+                        <td width="200"><input type='text' class="form-control input-sm" name="featureid" value="NA"/></td>
+                        <td width="50"></td>
+                        <td width="120"><h5 class="text-info"><a style="color:red">*</a> Ext No.</h5></td>
+                        <td width="200"><input type='text' class="form-control input-sm" name="extno" value="1234"/></td>
+                    </tr>
+                    <tr>
+                        <td width="120"><h5 class="text-info"><a style="color:red">*</a> SS7 Type</h5></td>
+                        <td width="200">
+                            <select class="form-control input-sm" name="ss7">
+                                <option>ITU</option>
+                                <option>ANSI</option>
+                            </select>
+                        </td>
+                        <td width="50"></td>		
+                        <td width="120"><h5 class="text-info"><a style="color:red">*</a> Manager</h5></td>
+                        <td width="200">
+                            <select class="form-control input-sm" name="manager">
+                            {{for i in manager:}}
+                                <option>{{=i.manager}}</option>
+                            {{pass}}
+                            </select>
+                        </td>
+                    </tr>	
+                    <tr>
+                        <td width="120"><h5 class="text-info"><a style="color:red">*</a> Release</h5></td>
+                        <td width="200">
+                            <select id="release" class="form-control input-sm" name="release" onclick="xax(this.options.selectedIndex)" >
+                            {{for i in release:}}
+                                <option>{{=i}}</option>
+                            {{pass}}
+                            </select>
+                        </td>
+                        <td width="50"></td> 				
+                        <td width="120"><h5 class="text-info"><a style="color:red">*</a> Platform Version</h5> </td>
+                        <td width="200">
+                            <select id="ptversion" class="form-control input-sm" name="ptversion" onclick="exe(this.options.selectedIndex)">
+                            {{for i in ptversion:}}
+                                <option>{{=i}}</option>
+                            {{pass}}
+                            </select>
+                        </td>
+                    </tr>             
+                    <tr>
+                        <td width="120"><h5 class="text-info"><a style="color:red">*</a> DB Type</h5></td>
+                        <td width="200">
+                            <select id="dbtype" class="form-control input-sm" name="dbtype" onclick="tat(this.options.selectedIndex)">
+                                <option>RTDB</option>
+                                <option>NDB</option>
+                            </select>
+                        </td>
+                        <td width="50"></td>
+                        <td width="120"><h5 class="text-info"><a style="color:red">*</a> NDB Build Version</h5> </td>
+                        <td width="200">
+                            <select type='text' name="ndbversion" class="form-control input-sm"  placeholder="Select official Version please!" disabled=True id="ndbversion">
+                            {{for i in ndbversion:}}
+                                <option value='{{=ndbs[i]}}'>{{=i}}</option>
+                            {{pass}}     
+                            </select>
+                        </td>
+                    </tr>    
+                    <tr>		
+                        <td width="120"><h5 class="text-info"><a style="color:red">*</a> SPA</h5></td>
+                        <td width="200">
+                            <select class="form-control input-sm" name="spa">
+                                <option>EPAY/EPPSA/EPPSM</option>
+                                <option>RMS/CCS</option>
+                                <option>eCGS</option>
+                                <option>CDRPP</option>
+                                <option>eSM</option>
+                                <option>DROUTER</option>
+                                <option>GROUTER</option>
+                            </select>
+                        </td>		
+                        <td width="50"></td>	
+                        <td width="120"><h5 class="text-info"><a style="color:red">*</a> Customer Data</h5></td>
+                        <td width="200">
+                            <select class="form-control input-sm" name="customerdata">
+                            {{for i in custom:}}
+                                <option>{{=i}}</option>
+                            {{pass}}
+                            </select>
+                        </td>
+                    </tr> 	
+                    <tr>
+                        <td width="120"><h5 class="text-info"><a style="color:red">*</a> Test Type</h5></td>		
+                        <td width="200">
+                            <select class="form-control input-sm" name="testtype">
+                                <option>DFT</option>
+                                <option>Automation</option>
+                                <option>CE</option>
+                                <option>LAB</option>
+                                <option>NLT</option>
+                                <option>Performance</option>
+                                <option>RTE</option>
+                                <option>SanityCheck</option>
+                                <option>Security</option>
+                                <option>Tools</option>
+                                <option>UT</option>
+                            </select>
+                        </td>
+                        <td width="50"></td>
+                        <td width="120">
+                            <table>
+                                <tr>
+                                    <td><h5 class="text-info">Mate</h5></td>
+                                    <td width="20"></td><td> <input type="checkbox" class="checkbox" name="mate" value="yes" onclick="qaq(this)"></td>
+                                </tr>
+                            </table>
+                        </td>
+                        <td width="180">
+                            <table>
+                                <tr>
+                                    <td><h5 class="text-info">mate with</h5></td>
+                                    <td width="5"></td>
+                                    <td width="110"><input id="mate" class="form-control input-sm" type="text" name="matewith" disabled></td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>        
+                    <tr>
+                        <td width="120"><h5 class="text-info" style="display:none;"/><a style="color:red">*</a> Quantity</h5></td>
+                        <td width="200"><select type="text" class="form-control input-sm" name="number2" style="display:none;"/>
+                            <option>1</option>
+                            <option>2</option>
+                            <option>3</option>
+                            <option>4</option>
+                            <option>5</option>
+                            <option>6</option>
+                        </td>
+                        <td width="50"></td>
+                        <td width="120"><h5 class="text-info">Notice: <a style="color:red">*</a> is must</h5></td>
+                    </tr>
+                    <tr>
+                        <td><input type="text" name="labtype" value={{=labtype}} style="display:none;"/></td>
+                        <td><input type="number" name="number" value="1" style="display:none;"/></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <br>
+        <div class="row">    
+            <div class="col-md-1 col-xs-1"></div>
+            <div class="col-md-10 text-center">
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </div>				 		
+        </div>
+    </div>
+</form> 		
+
+<div class="row">
+	<div class="col-md-10"><h4>Note:</h4></div>
+	<div class="col-md-10"><h4>Openstack-based labs are installed to 4-node OCS and automatic lab allocation gives preference to Openstack-based labs</h4></div>
+	<div class="col-md-10"><h4>KVM-based labs are 6-node OCS and KVM-based labs will be allocated if you select eCGS or CDRPP for SPA field</h4></div>
+</div>
+	
+{{block left_sidebar}}
+    {{include 'left_sidemenu.html'}}
+{{end}}
+
+{{block internal_js}}
+<script>
+    $(document).ready(function() {
+        $('#datetimepicker1').datepicker({
+                dateFormat: "yy-mm-dd"
+            });
+        $('#datetimepicker2').datepicker({
+                dateFormat: "yy-mm-dd"
+            });
+        });
+
+    function aqa (chk, t1) {
+        $.getJSON("{{=URL('static', 'lab/ndb.json')}}",
+        function(data){
+            var t0 = document.getElementById('ndbversion');
+            var t2 = t1.options[chk].text;
+            var t3 = t2.substring(0,3);
+            var t4 = data[t3];
+            console.log(t2)
+            console.log(t3)
+            console.log(t4)
+            var keys = Array();
+            for (var key in t4) {
+                keys.push( key );
+            };
+            keys.sort();
+            keys.reverse();
+            t0.length = keys.length;
+            for (var i = 0; i < keys.length; i++) {
+                 t0.options[i].text = keys[i];
+                 t0.options[i].value = t4[keys[i]];
+            }
+        });
+    }
+
+    function qaq (chk) {
+        var t1 = document.getElementById('mate');
+        if (chk.checked) {
+            // MATE is checked
+            t1.disabled = false;
+        } else {
+            t1.disabled = true;
+        }
+    }
+
+    function tat (chk) {
+        var t1 = document.getElementById('ndbversion');
+
+        // 0 - RTDB, 1 - NDB
+        if (chk == 1) {
+            t1.disabled = false;
+            var t0 = document.getElementById('ptversion');
+            var a1 = t0.selectedIndex;
+            aqa(a1, t0);                                 
+        } else {
+            t1.disabled = true;
+        }
+    }
+
+    function exe (chk) {
+        var t1 = document.getElementById('ptversion');
+        aqa(chk, t1);
+    }
+
+    function xax (chk) {
+        $.getJSON("{{=URL('static', 'lab/pt.json')}}",
+        function(data){
+            var t0 = document.getElementById('ptversion');
+            var t1 = document.getElementById('release');
+            var t3 = t1.options[chk].text;
+            var t4 = data[t3];
+            t0.length = t4.length;
+            for (var i = 0; i < t4.length; i++) {
+                t0.options[i].text = t4[i];
+            }
+            aqa(0, t0);
+        });
+    }
+</script>
+{{end}}

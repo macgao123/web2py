@@ -1,0 +1,87 @@
+{{
+    left_sidebar_enabled=True
+    right_sidebar_enabled=False
+}}
+
+{{extend 'layout.html'}}
+
+{{include 'labsupporttype.html'}} 
+
+<div class="row">
+	<div class="col-md-12"><h4 class="text-info text-center">Labs</h4></div>
+</div>
+<div class="row">
+<div class="col-md-12">
+<table class="table table-striped">
+    <tr>
+        <th>Labname</th>
+        <th>Datefrom</th>
+        <th>Dateto</th>
+        <th>Release</th>
+        <th>Featureid</th>
+        <th>Ptversion</th>
+        <th>Ss7</th>
+        <th>Dbtype</th>
+        <th>Ndbversion</th>
+        <th style="text-align:center" colspan="2">Action</th>
+        <th></th>
+    </tr>
+
+    {{for row, i in zip(kvmlab_rows, range(kvmlen)):}}
+    <tr>
+        <td>{{=row['labname']}}</td>
+        <td>{{=row['datefrom']}}</td>
+        <td>{{=row['dateto']}}</td>
+        <td>{{=row['release']}}</td>
+        <td>{{=row['featureid']}}</td>
+        <td>{{=row['ptversion']}}</td>
+        <td>{{=row['ss7']}}</td>
+        <td>{{=row['dbtype']}}</td>
+        <td>{{=row['ndbversion']}}</td>
+        <form role="form" enctype="multipart/form-data" onsubmit="return confirm('Continue?');" action="{{=URL('lab', 'ass_action')}}" method="post">
+            <td>
+                <div class='input-group date form-date'  data-date="" data-date-format="yyyy-mm-dd">
+                    <input style="width: 120px;" type='text' class="form-control input-sm" readonly name="dateto" id="{{=i}}"/>
+                    <span class="input-group-addon"><span class="glyphicon glyphicon-th"></span></span>
+                </div>
+            </td>
+            <td width="5%"><button type="submit" class="btn btn-primary" name="extend">Extend</button></td>
+            <td width="5%"><button value="{{=row['labname']}}" type="submit" class="btn btn-primary" name="return">Return</button></td>
+            <!--
+            <td width="5%"><button value="{{=row['labname']}}" type="submit" class="btn btn-primary" name="transfer">Transfer to</button></td>
+            <td width="10%"><input type="email" name="email" id="email" size="24" value="new_user@nokia-sbell.com"/></td>
+            -->
+            <td><input type="text" id="labname" name="labname" value="{{=row['labname']}}" style="display:none;"/></td>
+        </form>
+    </tr>
+    {{pass}}
+</table>
+</div>
+</div>
+
+{{block left_sidebar}}
+    {{include 'left_sidemenu.html'}}
+{{end}}
+
+{{block internal_js}}
+    <link rel="stylesheet" href="{{=URL('static', 'css/jquery.dataTables.min.css')}}">
+    <link rel="stylesheet" href="{{=URL('static', 'css/jquery.multiselect.css')}}">
+    <script src="{{=URL('static','js/jquery.dataTables.min.js')}}"></script>
+    <script src="{{=URL('static','js/jquery.multiselect.min.js')}}"></script>
+    <script>
+        $(document).ready(
+            function() {
+                var data = "{{=kvmlen}}";
+                for (var i = 0; i < data; i++)
+                { 
+                    tx = "#"+i;
+                    $(tx).datepicker(
+                        {
+                            dateFormat: "yy-mm-dd"
+                        }
+                    );
+                }
+            }
+        )
+    </script>
+{{end}}

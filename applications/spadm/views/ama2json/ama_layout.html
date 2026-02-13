@@ -1,0 +1,20 @@
+{{
+left_sidebar_enabled=True
+right_sidebar_enabled=False
+}}
+
+{{extend 'layout.html'}}
+
+{{if globals().get('form_grid',False): }}
+{{=form_grid}}
+{{=BR()*2}}
+{{pass}}
+
+{{if globals().get('form',False): }}
+{{='form_title' in globals() and form_title or ''}}
+{{=form}}
+{{pass}}
+
+{{block left_sidebar}}
+{{include 'left_sidemenu.html'}}
+{{end}}

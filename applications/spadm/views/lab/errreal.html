@@ -1,0 +1,35 @@
+{{
+left_sidebar_enabled=True
+right_sidebar_enabled=False
+}}
+
+{{extend 'layout.html'}}
+
+<div class="row">
+<div class="col-xs-1 col-md-1"></div>
+<div class="col-xs-8">
+<h4 class="text-danger">{{=err}}, please back to type! &nbsp&nbsp <span id="num"></span></h4>
+</div>
+</div>
+
+{{block left_sidebar}}
+{{include 'left_sidemenu.html'}}
+{{end}}
+
+{{block internal_js}}
+<script>
+var time = 5;
+
+function Redirect(){
+window.location = "{{=URL('spadm','lab','allreal')}}";
+}
+var i = 0;
+function dis(){
+document.all.num.innerHTML = (time - i) + "s to back.";
+i++;
+}
+timer=setInterval('dis()', 1000);
+timer=setTimeout('Redirect()',time * 1000);
+
+</script>
+{{end}}

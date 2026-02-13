@@ -1,0 +1,32 @@
+{{
+left_sidebar_enabled=True
+right_sidebar_enabled=False
+}}
+
+{{extend 'layout.html'}}
+
+<div id="qatable"></div>
+<button class="btn btn-primary", id="popoverbtn">Submit</button>
+
+{{block left_sidebar}}
+{{include 'left_sidemenu.html'}}
+{{end}}
+
+{{block internal_js}}
+<script>
+    $(document).ready(function(){
+        $("#qatable" ).bsajaxtable({
+            disabled: false
+        });
+
+        $("#popoverbtn").on('click', function(event){
+            $(this).popover({content: 'sssss', trigger: 'manual'});
+            $(this).popover('toggle')
+        })
+        $("#popoverbtn").on('blur', function(event){
+            $(this).popover('destroy')
+        })
+    });
+</script>
+
+{{end}}

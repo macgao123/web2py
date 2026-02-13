@@ -1,0 +1,1090 @@
+timestamp: 2014-12-05T10:23:19.902000
+CREATE TABLE labinfo(
+    id SERIAL PRIMARY KEY,
+    hostname VARCHAR(512),
+    hostip VARCHAR(512),
+    envip1 VARCHAR(512),
+    envip2 VARCHAR(512),
+    envip3 VARCHAR(512),
+    envip4 VARCHAR(512),
+    gateway VARCHAR(512)
+);
+timestamp: 2014-12-05T10:30:18.921000
+CREATE TABLE labinfo(
+    id SERIAL PRIMARY KEY,
+    hostname VARCHAR(512),
+    hostip VARCHAR(512),
+    envip1 VARCHAR(512),
+    envip2 VARCHAR(512),
+    envip3 VARCHAR(512),
+    envip4 VARCHAR(512),
+    gateway VARCHAR(512)
+);
+success!
+timestamp: 2014-12-05T10:30:19.262000
+CREATE TABLE kvmlabusage(
+    id SERIAL PRIMARY KEY,
+    labname VARCHAR(512),
+    labuser VARCHAR(512),
+    datefrom DATE,
+    dateto DATE,
+    extno VARCHAR(512),
+    ptversion VARCHAR(512),
+    spa VARCHAR(512),
+    release VARCHAR(512),
+    testtype VARCHAR(512),
+    customerdata VARCHAR(512),
+    featureid VARCHAR(512),
+    manager VARCHAR(512),
+    labtype VARCHAR(512),
+    free VARCHAR(512),
+    ss7 VARCHAR(512),
+    email VARCHAR(512),
+    ha VARCHAR(512),
+    mate VARCHAR(512)
+);
+timestamp: 2014-12-05T10:31:00.938000
+CREATE TABLE kvmlabusage(
+    id SERIAL PRIMARY KEY,
+    labname VARCHAR(512),
+    labuser VARCHAR(512),
+    datefrom DATE,
+    dateto DATE,
+    extno VARCHAR(512),
+    ptversion VARCHAR(512),
+    spa VARCHAR(512),
+    release VARCHAR(512),
+    testtype VARCHAR(512),
+    customerdata VARCHAR(512),
+    featureid VARCHAR(512),
+    manager VARCHAR(512),
+    labtype VARCHAR(512),
+    free VARCHAR(512),
+    ss7 VARCHAR(512),
+    email VARCHAR(512),
+    ha VARCHAR(512),
+    mate VARCHAR(512)
+);
+success!
+timestamp: 2014-12-05T10:31:01.103000
+CREATE TABLE trticket(
+    id SERIAL PRIMARY KEY,
+    title VARCHAR(512),
+    tickettype VARCHAR(512),
+    labuser VARCHAR(512),
+    email VARCHAR(512),
+    ticketcmt TEXT,
+    status VARCHAR(512),
+    credate TIMESTAMP,
+    clsdate TIMESTAMP,
+    spenttime VARCHAR(512),
+    tktor VARCHAR(512),
+    valid VARCHAR(512)
+);
+timestamp: 2014-12-05T10:31:38.789000
+CREATE TABLE trticket(
+    id SERIAL PRIMARY KEY,
+    title VARCHAR(512),
+    tickettype VARCHAR(512),
+    labuser VARCHAR(512),
+    email VARCHAR(512),
+    ticketcmt TEXT,
+    status VARCHAR(512),
+    credate TIMESTAMP,
+    clsdate TIMESTAMP,
+    spenttime VARCHAR(512),
+    tktor VARCHAR(512),
+    valid VARCHAR(512)
+);
+success!
+timestamp: 2014-12-05T10:31:38.911000
+CREATE TABLE kvmticket(
+    id SERIAL PRIMARY KEY,
+    ss7 VARCHAR(512),
+    labuser VARCHAR(512),
+    datefrom DATE,
+    dateto DATE,
+    extno VARCHAR(512),
+    ptversion VARCHAR(512),
+    spa VARCHAR(512),
+    release VARCHAR(512),
+    testtype VARCHAR(512),
+    customerdata VARCHAR(512),
+    featureid VARCHAR(512),
+    manager VARCHAR(512),
+    labtype VARCHAR(512),
+    status VARCHAR(512),
+    credate TIMESTAMP,
+    clsdate TIMESTAMP,
+    spenttime VARCHAR(512),
+    tktor VARCHAR(512),
+    email VARCHAR(512),
+    mate VARCHAR(512),
+    ha VARCHAR(512),
+    number VARCHAR(512),
+    matewith VARCHAR(512),
+    hawith VARCHAR(512),
+    valid VARCHAR(512)
+);
+timestamp: 2014-12-05T10:32:31.611000
+CREATE TABLE kvmticket(
+    id SERIAL PRIMARY KEY,
+    ss7 VARCHAR(512),
+    labuser VARCHAR(512),
+    datefrom DATE,
+    dateto DATE,
+    extno VARCHAR(512),
+    ptversion VARCHAR(512),
+    spa VARCHAR(512),
+    release VARCHAR(512),
+    testtype VARCHAR(512),
+    customerdata VARCHAR(512),
+    featureid VARCHAR(512),
+    manager VARCHAR(512),
+    labtype VARCHAR(512),
+    status VARCHAR(512),
+    credate TIMESTAMP,
+    clsdate TIMESTAMP,
+    spenttime VARCHAR(512),
+    tktor VARCHAR(512),
+    email VARCHAR(512),
+    mate VARCHAR(512),
+    ha VARCHAR(512),
+    number VARCHAR(512),
+    matewith VARCHAR(512),
+    hawith VARCHAR(512),
+    valid VARCHAR(512)
+);
+success!
+timestamp: 2014-12-05T10:32:31.716000
+CREATE TABLE releaseptmap(
+    id SERIAL PRIMARY KEY,
+    mcas VARCHAR(512),
+    esm VARCHAR(512),
+    release VARCHAR(512)
+);
+timestamp: 2014-12-05T10:33:01.652000
+CREATE TABLE releaseptmap(
+    id SERIAL PRIMARY KEY,
+    mcas VARCHAR(512),
+    esm VARCHAR(512),
+    release VARCHAR(512)
+);
+success!
+timestamp: 2014-12-05T10:33:01.733000
+CREATE TABLE ticketowner(
+    id SERIAL PRIMARY KEY,
+    tickettype VARCHAR(512),
+    owner VARCHAR(512),
+    email VARCHAR(512),
+    test VARCHAR(512)
+);
+success!
+timestamp: 2014-12-05T11:10:32.322000
+CREATE TABLE kvmlabusage(
+    id SERIAL PRIMARY KEY,
+    labname VARCHAR(512),
+    labuser VARCHAR(512),
+    datefrom DATE,
+    dateto DATE,
+    extno VARCHAR(512),
+    ptversion VARCHAR(512),
+    spa VARCHAR(512),
+    release VARCHAR(512),
+    testtype VARCHAR(512),
+    customerdata VARCHAR(512),
+    featureid VARCHAR(512),
+    manager VARCHAR(512),
+    labtype VARCHAR(512),
+    free VARCHAR(512),
+    ss7 VARCHAR(512),
+    email VARCHAR(512),
+    ha VARCHAR(512),
+    mate VARCHAR(512)
+);
+timestamp: 2014-12-05T11:11:43.201000
+CREATE TABLE kvmlabusage(
+    id SERIAL PRIMARY KEY,
+    labname VARCHAR(512),
+    labuser VARCHAR(512),
+    datefrom DATE,
+    dateto DATE,
+    extno VARCHAR(512),
+    ptversion VARCHAR(512),
+    spa VARCHAR(512),
+    release VARCHAR(512),
+    testtype VARCHAR(512),
+    customerdata VARCHAR(512),
+    featureid VARCHAR(512),
+    manager VARCHAR(512),
+    labtype VARCHAR(512),
+    free VARCHAR(512),
+    ss7 VARCHAR(512),
+    email VARCHAR(512),
+    ha VARCHAR(512),
+    mate VARCHAR(512)
+);
+success!
+timestamp: 2014-12-05T11:11:43.350000
+CREATE TABLE trticket(
+    id SERIAL PRIMARY KEY,
+    title VARCHAR(512),
+    tickettype VARCHAR(512),
+    labuser VARCHAR(512),
+    email VARCHAR(512),
+    ticketcmt TEXT,
+    status VARCHAR(512),
+    credate TIMESTAMP,
+    clsdate TIMESTAMP,
+    spenttime VARCHAR(512),
+    tktor VARCHAR(512),
+    valid VARCHAR(512)
+);
+timestamp: 2014-12-05T11:12:51.263000
+CREATE TABLE trticket(
+    id SERIAL PRIMARY KEY,
+    title VARCHAR(512),
+    tickettype VARCHAR(512),
+    labuser VARCHAR(512),
+    email VARCHAR(512),
+    ticketcmt TEXT,
+    status VARCHAR(512),
+    credate TIMESTAMP,
+    clsdate TIMESTAMP,
+    spenttime VARCHAR(512),
+    tktor VARCHAR(512),
+    valid VARCHAR(512)
+);
+success!
+timestamp: 2014-12-05T11:12:51.375000
+CREATE TABLE kvmticket(
+    id SERIAL PRIMARY KEY,
+    ss7 VARCHAR(512),
+    labuser VARCHAR(512),
+    datefrom DATE,
+    dateto DATE,
+    extno VARCHAR(512),
+    ptversion VARCHAR(512),
+    spa VARCHAR(512),
+    release VARCHAR(512),
+    testtype VARCHAR(512),
+    customerdata VARCHAR(512),
+    featureid VARCHAR(512),
+    manager VARCHAR(512),
+    labtype VARCHAR(512),
+    status VARCHAR(512),
+    credate TIMESTAMP,
+    clsdate TIMESTAMP,
+    spenttime VARCHAR(512),
+    tktor VARCHAR(512),
+    email VARCHAR(512),
+    mate VARCHAR(512),
+    ha VARCHAR(512),
+    number VARCHAR(512),
+    matewith VARCHAR(512),
+    hawith VARCHAR(512),
+    valid VARCHAR(512)
+);
+success!
+timestamp: 2014-12-05T11:12:51.454000
+CREATE TABLE releaseptmap(
+    id SERIAL PRIMARY KEY,
+    mcas VARCHAR(512),
+    esm VARCHAR(512),
+    release VARCHAR(512)
+);
+success!
+timestamp: 2014-12-05T11:12:51.517000
+CREATE TABLE ticketowner(
+    id SERIAL PRIMARY KEY,
+    tickettype VARCHAR(512),
+    owner VARCHAR(512),
+    email VARCHAR(512),
+    test VARCHAR(512)
+);
+success!
+timestamp: 2014-12-05T11:15:40.946000
+ALTER TABLE ticketowner DROP COLUMN test;
+success!
+timestamp: 2014-12-05T15:13:56.795000
+ALTER TABLE kvmlabusage ADD comment VARCHAR(512);
+success!
+timestamp: 2015-01-16T10:12:35.679371
+CREATE TABLE search_cr_cache(
+    id SERIAL PRIMARY KEY,
+    crs_key VARCHAR(512),
+    cached_crs JSON,
+    cached_timestamp INTEGER
+);
+success!
+timestamp: 2015-01-21T15:12:46.408647
+CREATE TABLE reallab(
+    id SERIAL PRIMARY KEY,
+    data JSON
+);
+success!
+timestamp: 2015-02-09T11:01:50.273925
+CREATE TABLE emailtosendusr(
+    id SERIAL PRIMARY KEY,
+    kvmticketid INTEGER,
+    labname TEXT
+);
+success!
+timestamp: 2015-11-19T13:29:41.798089
+ALTER TABLE labinfo ADD envip5 VARCHAR(512);
+timestamp: 2015-11-19T13:29:41.845048
+ALTER TABLE labinfo ADD envip6 VARCHAR(512);
+timestamp: 2015-11-19T13:29:41.845412
+ALTER TABLE labinfo ADD envip7 VARCHAR(512);
+timestamp: 2015-11-19T13:29:41.845738
+ALTER TABLE labinfo ADD envip8 VARCHAR(512);
+timestamp: 2015-11-19T13:29:41.869754
+ALTER TABLE labinfo ADD envip9 VARCHAR(512);
+success!
+timestamp: 2017-12-21T17:22:42.833066
+ALTER TABLE trticket ADD ticketargs TEXT;
+timestamp: 2017-12-21T17:25:48.438459
+ALTER TABLE spainstall ADD dbtype VARCHAR(512);
+timestamp: 2017-12-21T17:27:04.621516
+ALTER TABLE spainstall ADD dbtype VARCHAR(512);
+timestamp: 2017-12-21T17:28:00.039754
+CREATE TABLE spainstall(
+    id SERIAL PRIMARY KEY,
+    labname VARCHAR(512),
+    release VARCHAR(512),
+    dbtype VARCHAR(512),
+    spas TEXT,
+    dbs TEXT
+);
+success!
+timestamp: 2017-12-22T09:23:47.677528
+CREATE TABLE restart(
+    id SERIAL PRIMARY KEY,
+    labname VARCHAR(512),
+    trticketid VARCHAR(512)
+);
+timestamp: 2017-12-22T09:24:51.268812
+CREATE TABLE restart(
+    id SERIAL PRIMARY KEY,
+    labname VARCHAR(512),
+    trticketid VARCHAR(512)
+);
+timestamp: 2017-12-22T16:09:55.068069
+ALTER TABLE spainstall ADD trid VARCHAR(512);
+success!
+timestamp: 2018-03-09T10:39:12.736170
+ALTER TABLE spainstall ADD dftn VARCHAR(512);
+success!
+success!
+timestamp: 2022-03-15T06:32:26.772743
+CREATE TABLE "reallab"(
+    "id" SERIAL PRIMARY KEY,
+    "data" JSON
+);
+timestamp: 2022-03-15T06:35:06.585446
+ALTER TABLE "scheduler_task" ADD "cronline" VARCHAR(512);
+timestamp: 2022-03-15T06:35:07.939345
+ALTER TABLE "scheduler_task" ADD "broadcast" CHAR(1);
+success!
+success!
+success!
+timestamp: 2022-05-14T07:41:11.949041
+CREATE TABLE "reallab"(
+    "id" SERIAL PRIMARY KEY,
+    "data" JSON
+);
+timestamp: 2022-05-14T07:41:40.649039
+CREATE TABLE "reallab"(
+    "id" SERIAL PRIMARY KEY,
+    "data" JSON
+);
+timestamp: 2022-05-14T07:41:48.312120
+CREATE TABLE "reallab"(
+    "id" SERIAL PRIMARY KEY,
+    "data" JSON
+);
+timestamp: 2022-05-14T07:52:04.585432
+CREATE TABLE "reallab"(
+    "id" SERIAL PRIMARY KEY,
+    "data" JSON
+);
+timestamp: 2022-05-14T07:52:32.009373
+CREATE TABLE "search_cr_cache"(
+    "id" SERIAL PRIMARY KEY,
+    "crs_key" VARCHAR(512),
+    "cached_crs" JSON,
+    "cached_timestamp" INTEGER
+);
+timestamp: 2022-05-14T07:52:49.881710
+CREATE TABLE "ama_layout"(
+    "id" SERIAL PRIMARY KEY,
+    "seq_num" INTEGER,
+    "structure_code" INTEGER,
+    "field_length" INTEGER,
+    "field_type" INTEGER,
+    "field_name" VARCHAR(512)
+);
+timestamp: 2022-05-14T07:57:34.332597
+CREATE TABLE "reallab"(
+    "id" SERIAL PRIMARY KEY,
+    "data" JSON
+);
+timestamp: 2022-05-14T08:14:51.199561
+CREATE TABLE "reallab"(
+    "id" SERIAL PRIMARY KEY,
+    "data" JSON
+);
+timestamp: 2022-05-14T08:15:03.419408
+CREATE TABLE "reallab"(
+    "id" SERIAL PRIMARY KEY,
+    "data" JSON
+);
+timestamp: 2022-05-14T09:39:15.092408
+CREATE TABLE "reallab"(
+    "id" SERIAL PRIMARY KEY,
+    "data" JSON
+);
+faked!
+timestamp: 2022-05-14T09:39:15.093805
+CREATE TABLE "emailtosendusr"(
+    "id" SERIAL PRIMARY KEY,
+    "kvmticketid" INTEGER,
+    "labname" TEXT
+);
+faked!
+timestamp: 2022-05-14T09:39:15.097161
+CREATE TABLE "scheduler_task"(
+    "id" SERIAL PRIMARY KEY,
+    "application_name" VARCHAR(512),
+    "task_name" VARCHAR(512),
+    "group_name" VARCHAR(512),
+    "status" VARCHAR(512),
+    "broadcast" CHAR(1),
+    "function_name" VARCHAR(512),
+    "uuid" VARCHAR(255) UNIQUE,
+    "args" TEXT,
+    "vars" TEXT,
+    "enabled" CHAR(1),
+    "start_time" TIMESTAMP,
+    "next_run_time" TIMESTAMP,
+    "stop_time" TIMESTAMP,
+    "repeats" INTEGER,
+    "retry_failed" INTEGER,
+    "period" INTEGER,
+    "prevent_drift" CHAR(1),
+    "cronline" VARCHAR(512),
+    "timeout" INTEGER,
+    "sync_output" INTEGER,
+    "times_run" INTEGER,
+    "times_failed" INTEGER,
+    "last_run_time" TIMESTAMP,
+    "assigned_worker_name" VARCHAR(512)
+);
+faked!
+timestamp: 2022-05-14T09:39:15.100691
+CREATE TABLE "scheduler_run"(
+    "id" SERIAL PRIMARY KEY,
+    "task_id" INTEGER REFERENCES "scheduler_task" ("id") ON DELETE CASCADE  ,
+    "status" VARCHAR(512),
+    "start_time" TIMESTAMP,
+    "stop_time" TIMESTAMP,
+    "run_output" TEXT,
+    "run_result" TEXT,
+    "traceback" TEXT,
+    "worker_name" VARCHAR(512)
+);
+faked!
+timestamp: 2022-05-14T09:39:15.102493
+CREATE TABLE "scheduler_worker"(
+    "id" SERIAL PRIMARY KEY,
+    "worker_name" VARCHAR(255) UNIQUE,
+    "first_heartbeat" TIMESTAMP,
+    "last_heartbeat" TIMESTAMP,
+    "status" VARCHAR(512),
+    "is_ticker" CHAR(1),
+    "group_names" TEXT,
+    "worker_stats" JSON
+);
+faked!
+timestamp: 2022-05-14T09:39:15.104117
+CREATE TABLE "scheduler_task_deps"(
+    "id" SERIAL PRIMARY KEY,
+    "job_name" VARCHAR(512),
+    "task_parent" INTEGER,
+    "task_child" INTEGER REFERENCES "scheduler_task" ("id") ON DELETE CASCADE  ,
+    "can_visit" CHAR(1)
+);
+faked!
+timestamp: 2022-05-14T10:37:44.675749
+CREATE TABLE "search_cr_cache"(
+    "id" SERIAL PRIMARY KEY,
+    "crs_key" VARCHAR(512),
+    "cached_crs" JSON,
+    "cached_timestamp" INTEGER
+);
+timestamp: 2022-05-14T10:38:09.359274
+CREATE TABLE "ama_layout"(
+    "id" SERIAL PRIMARY KEY,
+    "seq_num" INTEGER,
+    "structure_code" INTEGER,
+    "field_length" INTEGER,
+    "field_type" INTEGER,
+    "field_name" VARCHAR(512)
+);
+timestamp: 2022-07-20T07:37:03.781575
+CREATE TABLE "search_cr_cache"(
+    "id" SERIAL PRIMARY KEY,
+    "crs_key" VARCHAR(512),
+    "cached_crs" JSON,
+    "cached_timestamp" INTEGER
+);
+timestamp: 2022-07-28T02:25:53.202638
+CREATE TABLE "search_cr_cache"(
+    "id" SERIAL PRIMARY KEY,
+    "crs_key" VARCHAR(512),
+    "cached_crs" JSON,
+    "cached_timestamp" INTEGER
+);
+timestamp: 2022-07-28T02:25:56.278495
+CREATE TABLE "ama_layout"(
+    "id" SERIAL PRIMARY KEY,
+    "seq_num" INTEGER,
+    "structure_code" INTEGER,
+    "field_length" INTEGER,
+    "field_type" INTEGER,
+    "field_name" VARCHAR(512)
+);
+timestamp: 2022-08-19T07:45:20.208576
+CREATE TABLE "search_cr_cache"(
+    "id" SERIAL PRIMARY KEY,
+    "crs_key" VARCHAR(512),
+    "cached_crs" JSON,
+    "cached_timestamp" INTEGER
+);
+timestamp: 2022-08-19T07:45:23.540639
+CREATE TABLE "ama_layout"(
+    "id" SERIAL PRIMARY KEY,
+    "seq_num" INTEGER,
+    "structure_code" INTEGER,
+    "field_length" INTEGER,
+    "field_type" INTEGER,
+    "field_name" VARCHAR(512)
+);
+timestamp: 2022-08-22T06:40:09.973579
+CREATE TABLE "search_cr_cache"(
+    "id" SERIAL PRIMARY KEY,
+    "crs_key" VARCHAR(512),
+    "cached_crs" JSON,
+    "cached_timestamp" INTEGER
+);
+timestamp: 2022-08-22T07:22:48.419429
+CREATE TABLE "ama_layout"(
+    "id" SERIAL PRIMARY KEY,
+    "seq_num" INTEGER,
+    "structure_code" INTEGER,
+    "field_length" INTEGER,
+    "field_type" INTEGER,
+    "field_name" VARCHAR(512)
+);
+timestamp: 2022-08-22T07:22:55.711935
+CREATE TABLE "search_cr_cache"(
+    "id" SERIAL PRIMARY KEY,
+    "crs_key" VARCHAR(512),
+    "cached_crs" JSON,
+    "cached_timestamp" INTEGER
+);
+timestamp: 2022-08-30T06:57:41.128888
+CREATE TABLE "ama_layout"(
+    "id" SERIAL PRIMARY KEY,
+    "seq_num" INTEGER,
+    "structure_code" INTEGER,
+    "field_length" INTEGER,
+    "field_type" INTEGER,
+    "field_name" VARCHAR(512)
+);
+timestamp: 2022-08-30T06:57:46.747975
+CREATE TABLE "search_cr_cache"(
+    "id" SERIAL PRIMARY KEY,
+    "crs_key" VARCHAR(512),
+    "cached_crs" JSON,
+    "cached_timestamp" INTEGER
+);
+timestamp: 2022-09-13T07:36:42.839382
+CREATE TABLE "ama_layout"(
+    "id" SERIAL PRIMARY KEY,
+    "seq_num" INTEGER,
+    "structure_code" INTEGER,
+    "field_length" INTEGER,
+    "field_type" INTEGER,
+    "field_name" VARCHAR(512)
+);
+timestamp: 2022-09-15T06:59:54.087634
+CREATE TABLE "search_cr_cache"(
+    "id" SERIAL PRIMARY KEY,
+    "crs_key" VARCHAR(512),
+    "cached_crs" JSON,
+    "cached_timestamp" INTEGER
+);
+timestamp: 2022-09-16T03:20:24.676260
+CREATE TABLE "search_cr_cache"(
+    "id" SERIAL PRIMARY KEY,
+    "crs_key" VARCHAR(512),
+    "cached_crs" JSON,
+    "cached_timestamp" INTEGER
+);
+timestamp: 2022-09-16T03:20:27.466113
+CREATE TABLE "ama_layout"(
+    "id" SERIAL PRIMARY KEY,
+    "seq_num" INTEGER,
+    "structure_code" INTEGER,
+    "field_length" INTEGER,
+    "field_type" INTEGER,
+    "field_name" VARCHAR(512)
+);
+timestamp: 2022-10-08T02:33:19.111129
+CREATE TABLE "search_cr_cache"(
+    "id" SERIAL PRIMARY KEY,
+    "crs_key" VARCHAR(512),
+    "cached_crs" JSON,
+    "cached_timestamp" INTEGER
+);
+timestamp: 2022-10-28T08:22:29.670505
+CREATE TABLE "search_cr_cache"(
+    "id" SERIAL PRIMARY KEY,
+    "crs_key" VARCHAR(512),
+    "cached_crs" JSON,
+    "cached_timestamp" INTEGER
+);
+timestamp: 2022-11-10T08:23:38.051799
+CREATE TABLE "search_cr_cache"(
+    "id" SERIAL PRIMARY KEY,
+    "crs_key" VARCHAR(512),
+    "cached_crs" JSON,
+    "cached_timestamp" INTEGER
+);
+timestamp: 2022-11-10T08:23:40.910055
+CREATE TABLE "ama_layout"(
+    "id" SERIAL PRIMARY KEY,
+    "seq_num" INTEGER,
+    "structure_code" INTEGER,
+    "field_length" INTEGER,
+    "field_type" INTEGER,
+    "field_name" VARCHAR(512)
+);
+timestamp: 2022-12-01T01:48:09.827289
+CREATE TABLE "search_cr_cache"(
+    "id" SERIAL PRIMARY KEY,
+    "crs_key" VARCHAR(512),
+    "cached_crs" JSON,
+    "cached_timestamp" INTEGER
+);
+timestamp: 2022-12-08T02:29:47.410956
+CREATE TABLE "search_cr_cache"(
+    "id" SERIAL PRIMARY KEY,
+    "crs_key" VARCHAR(512),
+    "cached_crs" JSON,
+    "cached_timestamp" INTEGER
+);
+timestamp: 2022-12-08T04:09:52.181501
+CREATE TABLE "search_cr_cache"(
+    "id" SERIAL PRIMARY KEY,
+    "crs_key" VARCHAR(512),
+    "cached_crs" JSON,
+    "cached_timestamp" INTEGER
+);
+timestamp: 2022-12-08T04:10:06.866919
+CREATE TABLE "ama_layout"(
+    "id" SERIAL PRIMARY KEY,
+    "seq_num" INTEGER,
+    "structure_code" INTEGER,
+    "field_length" INTEGER,
+    "field_type" INTEGER,
+    "field_name" VARCHAR(512)
+);
+timestamp: 2022-12-23T10:55:57.148753
+CREATE TABLE "search_cr_cache"(
+    "id" SERIAL PRIMARY KEY,
+    "crs_key" VARCHAR(512),
+    "cached_crs" JSON,
+    "cached_timestamp" INTEGER
+);
+timestamp: 2023-01-16T01:46:14.229409
+CREATE TABLE "search_cr_cache"(
+    "id" SERIAL PRIMARY KEY,
+    "crs_key" VARCHAR(512),
+    "cached_crs" JSON,
+    "cached_timestamp" INTEGER
+);
+timestamp: 2023-01-28T02:19:50.761035
+CREATE TABLE "search_cr_cache"(
+    "id" SERIAL PRIMARY KEY,
+    "crs_key" VARCHAR(512),
+    "cached_crs" JSON,
+    "cached_timestamp" INTEGER
+);
+timestamp: 2023-02-14T01:43:46.776171
+CREATE TABLE "search_cr_cache"(
+    "id" SERIAL PRIMARY KEY,
+    "crs_key" VARCHAR(512),
+    "cached_crs" JSON,
+    "cached_timestamp" INTEGER
+);
+timestamp: 2023-03-26T10:30:01.409662
+CREATE TABLE "search_cr_cache"(
+    "id" SERIAL PRIMARY KEY,
+    "crs_key" VARCHAR(512),
+    "cached_crs" JSON,
+    "cached_timestamp" INTEGER
+);
+timestamp: 2023-03-26T10:30:04.855543
+CREATE TABLE "ama_layout"(
+    "id" SERIAL PRIMARY KEY,
+    "seq_num" INTEGER,
+    "structure_code" INTEGER,
+    "field_length" INTEGER,
+    "field_type" INTEGER,
+    "field_name" VARCHAR(512)
+);
+timestamp: 2023-03-27T01:29:30.830677
+CREATE TABLE "search_cr_cache"(
+    "id" SERIAL PRIMARY KEY,
+    "crs_key" VARCHAR(512),
+    "cached_crs" JSON,
+    "cached_timestamp" INTEGER
+);
+timestamp: 2023-05-17T04:54:01.110008
+CREATE TABLE "search_cr_cache"(
+    "id" SERIAL PRIMARY KEY,
+    "crs_key" VARCHAR(512),
+    "cached_crs" JSON,
+    "cached_timestamp" INTEGER
+);
+timestamp: 2023-05-17T04:54:10.469387
+CREATE TABLE "ama_layout"(
+    "id" SERIAL PRIMARY KEY,
+    "seq_num" INTEGER,
+    "structure_code" INTEGER,
+    "field_length" INTEGER,
+    "field_type" INTEGER,
+    "field_name" VARCHAR(512)
+);
+timestamp: 2023-06-12T17:08:13.996691
+CREATE TABLE "search_cr_cache"(
+    "id" SERIAL PRIMARY KEY,
+    "crs_key" VARCHAR(512),
+    "cached_crs" JSON,
+    "cached_timestamp" INTEGER
+);
+timestamp: 2023-06-12T17:12:05.155695
+CREATE TABLE "search_cr_cache"(
+    "id" SERIAL PRIMARY KEY,
+    "crs_key" VARCHAR(512),
+    "cached_crs" JSON,
+    "cached_timestamp" INTEGER
+);
+timestamp: 2023-06-12T17:12:10.980215
+CREATE TABLE "search_cr_cache"(
+    "id" SERIAL PRIMARY KEY,
+    "crs_key" VARCHAR(512),
+    "cached_crs" JSON,
+    "cached_timestamp" INTEGER
+);
+timestamp: 2023-06-12T17:12:13.463769
+CREATE TABLE "ama_layout"(
+    "id" SERIAL PRIMARY KEY,
+    "seq_num" INTEGER,
+    "structure_code" INTEGER,
+    "field_length" INTEGER,
+    "field_type" INTEGER,
+    "field_name" VARCHAR(512)
+);
+timestamp: 2023-06-12T17:12:21.871237
+CREATE TABLE "search_cr_cache"(
+    "id" SERIAL PRIMARY KEY,
+    "crs_key" VARCHAR(512),
+    "cached_crs" JSON,
+    "cached_timestamp" INTEGER
+);
+timestamp: 2023-06-28T00:46:09.902240
+CREATE TABLE "search_cr_cache"(
+    "id" SERIAL PRIMARY KEY,
+    "crs_key" VARCHAR(512),
+    "cached_crs" JSON,
+    "cached_timestamp" INTEGER
+);
+timestamp: 2023-06-28T00:46:21.071010
+CREATE TABLE "ama_layout"(
+    "id" SERIAL PRIMARY KEY,
+    "seq_num" INTEGER,
+    "structure_code" INTEGER,
+    "field_length" INTEGER,
+    "field_type" INTEGER,
+    "field_name" VARCHAR(512)
+);
+timestamp: 2023-06-28T00:46:29.438296
+CREATE TABLE "search_cr_cache"(
+    "id" SERIAL PRIMARY KEY,
+    "crs_key" VARCHAR(512),
+    "cached_crs" JSON,
+    "cached_timestamp" INTEGER
+);
+timestamp: 2023-06-29T22:06:35.886286
+ALTER TABLE "kvmlabusage" ADD "dbtype" VARCHAR(512);
+timestamp: 2023-06-29T22:06:38.987121
+ALTER TABLE "kvmlabusage" ADD "dbtype" VARCHAR(512);
+timestamp: 2023-06-29T22:06:42.357201
+ALTER TABLE "kvmlabusage" ADD "dbtype" VARCHAR(512);
+timestamp: 2023-06-29T22:06:48.425184
+ALTER TABLE "kvmlabusage" ADD "dbtype" VARCHAR(512);
+timestamp: 2023-06-29T22:06:56.150651
+ALTER TABLE "kvmlabusage" ADD "dbtype" VARCHAR(512);
+timestamp: 2023-06-29T22:07:00.276405
+ALTER TABLE "kvmlabusage" ADD "dbtype" VARCHAR(512);
+timestamp: 2023-06-29T23:33:45.951906
+ALTER TABLE "kvmticket" ADD "dbtype" VARCHAR(512);
+timestamp: 2023-06-29T23:33:59.844796
+ALTER TABLE "kvmticket" ADD "dbtype" VARCHAR(512);
+timestamp: 2023-06-29T23:36:18.875963
+CREATE TABLE "labuser"(
+    "id" SERIAL PRIMARY KEY,
+    "name" VARCHAR(512),
+    "csl" VARCHAR(512),
+    "email" VARCHAR(512),
+    "phone" VARCHAR(512),
+    "manager" VARCHAR(512),
+    "valid" VARCHAR(512)
+);
+success!
+timestamp: 2023-07-05T07:57:27.668194
+CREATE TABLE "ama_layout"(
+    "id" SERIAL PRIMARY KEY,
+    "seq_num" INTEGER,
+    "structure_code" INTEGER,
+    "field_length" INTEGER,
+    "field_type" INTEGER,
+    "field_name" VARCHAR(512)
+);
+timestamp: 2023-07-05T08:05:01.800324
+CREATE TABLE "search_cr_cache"(
+    "id" SERIAL PRIMARY KEY,
+    "crs_key" VARCHAR(512),
+    "cached_crs" JSON,
+    "cached_timestamp" INTEGER
+);
+timestamp: 2023-07-05T08:05:08.047598
+CREATE TABLE "search_cr_cache"(
+    "id" SERIAL PRIMARY KEY,
+    "crs_key" VARCHAR(512),
+    "cached_crs" JSON,
+    "cached_timestamp" INTEGER
+);
+timestamp: 2023-07-05T08:05:21.247885
+CREATE TABLE "search_cr_cache"(
+    "id" SERIAL PRIMARY KEY,
+    "crs_key" VARCHAR(512),
+    "cached_crs" JSON,
+    "cached_timestamp" INTEGER
+);
+timestamp: 2023-07-05T08:47:53.981680
+CREATE TABLE "scheduler_task"(
+    "id" SERIAL PRIMARY KEY,
+    "application_name" VARCHAR(512),
+    "task_name" VARCHAR(512),
+    "group_name" VARCHAR(512),
+    "status" VARCHAR(512),
+    "broadcast" CHAR(1),
+    "function_name" VARCHAR(512),
+    "uuid" VARCHAR(255) UNIQUE,
+    "args" TEXT,
+    "vars" TEXT,
+    "enabled" CHAR(1),
+    "start_time" TIMESTAMP,
+    "next_run_time" TIMESTAMP,
+    "stop_time" TIMESTAMP,
+    "repeats" INTEGER,
+    "retry_failed" INTEGER,
+    "period" INTEGER,
+    "prevent_drift" CHAR(1),
+    "cronline" VARCHAR(512),
+    "timeout" INTEGER,
+    "sync_output" INTEGER,
+    "times_run" INTEGER,
+    "times_failed" INTEGER,
+    "last_run_time" TIMESTAMP,
+    "assigned_worker_name" VARCHAR(512)
+);
+timestamp: 2023-07-05T08:54:24.796950
+CREATE TABLE "scheduler_task"(
+    "id" SERIAL PRIMARY KEY,
+    "application_name" VARCHAR(512),
+    "task_name" VARCHAR(512),
+    "group_name" VARCHAR(512),
+    "status" VARCHAR(512),
+    "broadcast" CHAR(1),
+    "function_name" VARCHAR(512),
+    "uuid" VARCHAR(255) UNIQUE,
+    "args" TEXT,
+    "vars" TEXT,
+    "enabled" CHAR(1),
+    "start_time" TIMESTAMP,
+    "next_run_time" TIMESTAMP,
+    "stop_time" TIMESTAMP,
+    "repeats" INTEGER,
+    "retry_failed" INTEGER,
+    "period" INTEGER,
+    "prevent_drift" CHAR(1),
+    "cronline" VARCHAR(512),
+    "timeout" INTEGER,
+    "sync_output" INTEGER,
+    "times_run" INTEGER,
+    "times_failed" INTEGER,
+    "last_run_time" TIMESTAMP,
+    "assigned_worker_name" VARCHAR(512)
+);
+success!
+timestamp: 2023-07-05T08:54:24.935778
+CREATE TABLE "scheduler_run"(
+    "id" SERIAL PRIMARY KEY,
+    "task_id" INTEGER REFERENCES "scheduler_task" ("id") ON DELETE CASCADE  ,
+    "status" VARCHAR(512),
+    "start_time" TIMESTAMP,
+    "stop_time" TIMESTAMP,
+    "run_output" TEXT,
+    "run_result" TEXT,
+    "traceback" TEXT,
+    "worker_name" VARCHAR(512)
+);
+success!
+timestamp: 2023-07-05T08:54:25.025540
+CREATE TABLE "scheduler_worker"(
+    "id" SERIAL PRIMARY KEY,
+    "worker_name" VARCHAR(255) UNIQUE,
+    "first_heartbeat" TIMESTAMP,
+    "last_heartbeat" TIMESTAMP,
+    "status" VARCHAR(512),
+    "is_ticker" CHAR(1),
+    "group_names" TEXT,
+    "worker_stats" JSON
+);
+success!
+timestamp: 2023-07-05T08:54:25.112390
+CREATE TABLE "scheduler_task_deps"(
+    "id" SERIAL PRIMARY KEY,
+    "job_name" VARCHAR(512),
+    "task_parent" INTEGER,
+    "task_child" INTEGER REFERENCES "scheduler_task" ("id") ON DELETE CASCADE  ,
+    "can_visit" CHAR(1)
+);
+success!
+timestamp: 2023-07-06T14:33:24.240988
+CREATE TABLE "scheduler_task"(
+    "id" SERIAL PRIMARY KEY,
+    "application_name" VARCHAR(512),
+    "task_name" VARCHAR(512),
+    "group_name" VARCHAR(512),
+    "status" VARCHAR(512),
+    "broadcast" CHAR(1),
+    "function_name" VARCHAR(512),
+    "uuid" VARCHAR(255) UNIQUE,
+    "args" TEXT,
+    "vars" TEXT,
+    "enabled" CHAR(1),
+    "start_time" TIMESTAMP,
+    "next_run_time" TIMESTAMP,
+    "stop_time" TIMESTAMP,
+    "repeats" INTEGER,
+    "retry_failed" INTEGER,
+    "period" INTEGER,
+    "prevent_drift" CHAR(1),
+    "cronline" VARCHAR(512),
+    "timeout" INTEGER,
+    "sync_output" INTEGER,
+    "times_run" INTEGER,
+    "times_failed" INTEGER,
+    "last_run_time" TIMESTAMP,
+    "assigned_worker_name" VARCHAR(512)
+);
+timestamp: 2023-07-06T14:33:26.326419
+CREATE TABLE "scheduler_task"(
+    "id" SERIAL PRIMARY KEY,
+    "application_name" VARCHAR(512),
+    "task_name" VARCHAR(512),
+    "group_name" VARCHAR(512),
+    "status" VARCHAR(512),
+    "broadcast" CHAR(1),
+    "function_name" VARCHAR(512),
+    "uuid" VARCHAR(255) UNIQUE,
+    "args" TEXT,
+    "vars" TEXT,
+    "enabled" CHAR(1),
+    "start_time" TIMESTAMP,
+    "next_run_time" TIMESTAMP,
+    "stop_time" TIMESTAMP,
+    "repeats" INTEGER,
+    "retry_failed" INTEGER,
+    "period" INTEGER,
+    "prevent_drift" CHAR(1),
+    "cronline" VARCHAR(512),
+    "timeout" INTEGER,
+    "sync_output" INTEGER,
+    "times_run" INTEGER,
+    "times_failed" INTEGER,
+    "last_run_time" TIMESTAMP,
+    "assigned_worker_name" VARCHAR(512)
+);
+timestamp: 2023-07-06T14:33:33.107496
+CREATE TABLE "scheduler_task"(
+    "id" SERIAL PRIMARY KEY,
+    "application_name" VARCHAR(512),
+    "task_name" VARCHAR(512),
+    "group_name" VARCHAR(512),
+    "status" VARCHAR(512),
+    "broadcast" CHAR(1),
+    "function_name" VARCHAR(512),
+    "uuid" VARCHAR(255) UNIQUE,
+    "args" TEXT,
+    "vars" TEXT,
+    "enabled" CHAR(1),
+    "start_time" TIMESTAMP,
+    "next_run_time" TIMESTAMP,
+    "stop_time" TIMESTAMP,
+    "repeats" INTEGER,
+    "retry_failed" INTEGER,
+    "period" INTEGER,
+    "prevent_drift" CHAR(1),
+    "cronline" VARCHAR(512),
+    "timeout" INTEGER,
+    "sync_output" INTEGER,
+    "times_run" INTEGER,
+    "times_failed" INTEGER,
+    "last_run_time" TIMESTAMP,
+    "assigned_worker_name" VARCHAR(512)
+);
+timestamp: 2023-07-06T14:33:33.733807
+CREATE TABLE "scheduler_task"(
+    "id" SERIAL PRIMARY KEY,
+    "application_name" VARCHAR(512),
+    "task_name" VARCHAR(512),
+    "group_name" VARCHAR(512),
+    "status" VARCHAR(512),
+    "broadcast" CHAR(1),
+    "function_name" VARCHAR(512),
+    "uuid" VARCHAR(255) UNIQUE,
+    "args" TEXT,
+    "vars" TEXT,
+    "enabled" CHAR(1),
+    "start_time" TIMESTAMP,
+    "next_run_time" TIMESTAMP,
+    "stop_time" TIMESTAMP,
+    "repeats" INTEGER,
+    "retry_failed" INTEGER,
+    "period" INTEGER,
+    "prevent_drift" CHAR(1),
+    "cronline" VARCHAR(512),
+    "timeout" INTEGER,
+    "sync_output" INTEGER,
+    "times_run" INTEGER,
+    "times_failed" INTEGER,
+    "last_run_time" TIMESTAMP,
+    "assigned_worker_name" VARCHAR(512)
+);

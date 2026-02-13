@@ -1,0 +1,149 @@
+{{
+left_sidebar_enabled=True
+right_sidebar_enabled=False
+}}
+
+{{extend 'layout.html'}}
+<div class="panel panel-default bs3">
+    <div class="panel-heading">
+        <a class="btn btn-default" href="new">
+            <span class="glyphicon glyphicon-plus"></span>
+            New Entry
+        </a>
+        <div class="btn-group">
+            <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown">
+                <span class="glyphicon glyphicon-import"></span>
+                Import
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu" role="menu">
+                <li><a href="#">CSV</a></li>
+                <li><a href="#">XLS</a></li>
+                <li><a href="#">PDF</a></li>
+            </ul>
+        </div>
+        <div class="btn-group">
+            <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown">
+                <span class="glyphicon glyphicon-export"></span>
+                Export
+                <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu" role="menu">
+                <li><a href="#">CSV</a></li>
+                <li><a href="#">XLS</a></li>
+                <li><a href="#">PDF</a></li>
+            </ul>
+        </div>
+        <form class="form-inline pull-right" action="search"  method="GET">
+            <div class="form-group">
+                <div class="input-group">
+                    <input class="form-control search" type="search"/>
+                    <span class="input-group-addon"></span>
+                    <button type="submit" class="form-control btn btn-default">
+                        <span class="glyphicon glyphicon-search"></span>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div class="panel-body">
+        <table class="table table-condensed table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>
+                        <a class="btn btn-default">
+                            <span class="glyphicon glyphicon-filter"></span>
+                            Columns
+                        </a>
+                    </th>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>User Name</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Mark</td>
+                    <td>Otto</td>
+                    <td>@mdo</td>
+                    <td>
+                        <a class="btn btn-default">
+                            <span class="glyphicon glyphicon-eye-open"></span>
+                        </a>
+                        <a class="btn btn-default">
+                            <span class="glyphicon glyphicon-edit"></span>
+                        </a>
+                        <a class="btn btn-default">
+                            <span class="glyphicon glyphicon-trash"></span>
+                        </a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Jacob</td>
+                    <td>Thornton</td>
+                    <td>@fat</td>
+                    <td>
+                        <a class="btn btn-default">
+                            <span class="glyphicon glyphicon-eye-open"></span>
+                        </a>
+                        <a class="btn btn-default">
+                            <span class="glyphicon glyphicon-edit"></span>
+                        </a>
+                        <a class="btn btn-default">
+                            <span class="glyphicon glyphicon-trash"></span>
+                        </a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Larry</td>
+                    <td>The Bird</td>
+                    <td>@twitter</td>
+                    <td>
+                        <a class="btn btn-default">
+                            <span class="glyphicon glyphicon-eye-open"></span>
+                        </a>
+                        <a class="btn btn-default">
+                            <span class="glyphicon glyphicon-edit"></span>
+                        </a>
+                        <a class="btn btn-default">
+                            <span class="glyphicon glyphicon-trash"></span>
+                        </a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="panel-footer">
+        <ul class="pagination">
+            <li><a><span class="glyphicon glyphicon-chevron-left"></span></a></li>
+            <li><a>1</a></li>
+            <li><a>2</a></li>
+            <li><a>3</a></li>
+            <li><a>4</a></li>
+            <li><a>5</a></li>
+            <li><a>6</a></li>
+            <li><a>7</a></li>
+            <li><a><span class="glyphicon glyphicon-chevron-right"></span></a></li>
+        </ul>
+        <form class="form-inline pull-right" action="page"  method="GET">
+            <div class="form-group">
+                <div class="input-group">
+                    <span class="input-group-addon">10/100 on Page</span>
+                    <input class="form-control number page-number" type="number" value="1"/>
+                    <span class="input-group-addon"></span>
+                    <button type="submit" class="form-control btn btn-default">Go</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+{{block left_sidebar}}
+{{include 'left_sidemenu.html'}}
+{{end}}

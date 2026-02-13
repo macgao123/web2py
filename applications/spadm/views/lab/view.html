@@ -1,0 +1,66 @@
+{{
+    left_sidebar_enabled=True
+    right_sidebar_enabled=False
+}}
+
+{{extend 'layout.html'}}
+<div class="row">
+    <div class="col-md-12"><h4 class="text-info text-center">All Your Tickets</h4></div>
+</div>
+<div class="row">
+    <div class="col-md-12">
+    <table class="display" id="view">
+        <thead>
+            <tr>
+                <th>Ticket Id</th>
+                <th>Ticket</th>
+                <th>Status</th>
+                <th>Create Time</th>
+                <th>Close Time</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{for row in kvm_rows:}}
+                <tr>
+                    <td>{{=row['id']}}</td>
+                    {{if row['labtype'] == 'KVM ATCA' or row['labtype'] == 'Openstack-OCS':}}
+                        <td width=500">{{=row['labtype']}}: APPLY:&nbsp&nbsp(mCAS:&nbsp{{=row['ptversion']}},&nbsp&nbspRelease:&nbsp{{=row['release']}},&nbsp&nbspSS7:&nbsp{{=row['ss7']}},&nbsp&nbspNumber:&nbsp{{=row['number']}},&nbsp&nbspMate:&nbsp{{=row['mate']}}, &nbspMateWith:&nbsp{{=row['matewith']}})</td>
+                    {{elif row['labtype'] == 'KVM eSM' or row['labtype'] == 'Openstack-ESM':}}
+                        <td width="500">{{=row['labtype']}}: APPLY:&nbsp&nbsp(eSM:&nbsp{{=row['ptversion']}},&nbsp&nbspNumber:&nbsp{{=row['number']}},&nbsp&nbspHA:&nbsp{{=row['ha']}}, &nbspHaWith:&nbsp{{=row['hawith']}})</td>
+                    {{pass}}
+
+                    <td>{{=row['status']}}</td>
+                    <td width="150">{{=row['credate']}}</td>
+                    <td width="150">{{=row['clsdate']}}</td>
+                </tr>
+            {{pass}}
+
+            {{for row in tr_rows:}}
+                <tr>
+                    <td>{{=row['id']}}</td>
+                    <td width=500">{{=row['tickettype']}}&nbsp&nbsptitle:{{=row['title']}},&nbsp&nbspcomment:{{=row['ticketcmt'][0]}}</td>
+                    <td>{{=row['status']}}</td>
+                    <td width="150">{{=row['credate']}}</td>
+                    <td width="150">{{=row['clsdate']}}</td>
+                </tr>
+            {{pass}}
+        </tbody>
+    </table>
+    </div>
+</div>
+
+{{block left_sidebar}}
+    {{include 'left_sidemenu.html'}}
+{{end}}
+
+{{block internal_js}}
+<script src="{{=URL('static','js/jquery.dataTables.min.js')}}"></script>
+<link rel="stylesheet" href="{{=URL('static', 'css/jquery.dataTables.min.css')}}">
+<script>
+    $(document).ready(function(){
+    $("#view").dataTable({
+        "order": [[3, "desc"]]
+    });
+    });
+</script>
+{{end}}
